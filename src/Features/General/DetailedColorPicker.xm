@@ -27,7 +27,7 @@
     UIColorPickerViewController *colorPickerController = [[UIColorPickerViewController alloc] init];
 
     colorPickerController.delegate = (id<UIColorPickerViewControllerDelegate>)self; // cast to suppress warnings
-    colorPickerController.title = @"Select color";
+    colorPickerController.title = @"Renk seçin";
     colorPickerController.modalPresentationStyle = UIModalPresentationPopover;
     colorPickerController.supportsAlpha = NO;
     colorPickerController.selectedColor = self.color;
@@ -55,10 +55,10 @@
     id presentingVC = [SCIUtils nearestViewControllerForView:self];
 
     if ([presentingVC isKindOfClass:%c(IGStoryTextEntryViewController)]) {
-        [presentingVC textViewControllerDidUpdateWithColor:color colorSource:0];
+        [presentingVC textViewControllerDidUpdateWithColor:color colorSource:0 textColorEffect:nil];
     }
     else if (
-        [presentingVC isKindOfClass:%c(IGStoryCreationDrawingViewController)]
+        [presentingVC isKindOfClass:%c(_TtC25IGStoryPostCaptureDrawing36IGStoryCreationDrawingViewController)]
         || [presentingVC isKindOfClass:%c(IGDirectThreadViewDrawingViewController)]
     ) {
         [presentingVC drawingControls:nil didSelectColor:color];
@@ -68,14 +68,14 @@
 %end
 
 %hook IGStoryColorPaletteView
-- (CGFloat)collectionView:(id)view didSelectItemAtIndexPath:(id)index {
+- (void)collectionView:(id)view didSelectItemAtIndexPath:(id)index {
     UIView *colorPickingControls = [self superview];
 
     if (
-        [colorPickingControls isKindOfClass:%c(IGStoryColorPickingControls)]
+        [colorPickingControls isKindOfClass:%c(_TtC33IGStoryPostCaptureDrawingControls27IGStoryColorPickingControls)]
         || [colorPickingControls isKindOfClass:%c(IGDirectThreadColorPickingControls)]
     ) {
-        IGStoryEyedropperToggleButton *_eyedropperToggleButton = MSHookIvar<IGStoryEyedropperToggleButton *>(colorPickingControls, "_eyedropperToggleButton");
+        IGStoryEyedropperToggleButton *_eyedropperToggleButton = [SCIUtils getIvarForObj:colorPickingControls name:"eyedropperToggleButton"];
 
         if (_eyedropperToggleButton != nil) {
             [_eyedropperToggleButton setPushedDown:NO];

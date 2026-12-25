@@ -42,9 +42,16 @@
 %new - (void)seenButtonHandler:(UIBarButtonItem *)sender {
     UIViewController *nearestVC = [SCIUtils nearestViewControllerForView:self];
     if ([nearestVC isKindOfClass:%c(IGDirectThreadViewController)]) {
-        [(IGDirectThreadViewController *)nearestVC markLastMessageAsSeen];
+        IGDirectThreadViewFeatureManager *featureManager = [SCIUtils getIvarForObj:nearestVC name:"_featureManager"];
+        if (![featureManager respondsToSelector:@selector(markLastMessageAsSeen)]) {
+            [SCIUtils showErrorHUDWithDescription:@"Mesajlar görüldü olarak işaretlenemedi"];
 
-        [SCIUtils showToastForDuration:2.5 title:@"Marked messages as seen"];
+            return;
+        }
+
+        [featureManager markLastMessageAsSeen];
+
+        [SCIUtils showToastForDuration:2.5 title:@"Mesajlar görüldü olarak işaretlendi"];
     }
 }
 // DM visual messages viewed button
@@ -53,13 +60,13 @@
         dmVisualMsgsViewedButtonEnabled = false;
         [sender setTintColor:UIColor.labelColor];
 
-        [SCIUtils showToastForDuration:4.5 title:@"Visual messages can be replayed without expiring"];
+        [SCIUtils showToastForDuration:4.5 title:@"Görsel mesajlar süresi dolmadan tekrar oynatılabilir"];
     }
     else {
         dmVisualMsgsViewedButtonEnabled = true;
         [sender setTintColor:SCIUtils.SCIColor_Primary];
 
-        [SCIUtils showToastForDuration:4.5 title:@"Visual messages will now expire after viewing"];
+        [SCIUtils showToastForDuration:4.5 title:@"Görsel mesajların süresi görüntülendikten sonra dolacak"];
     }
 }
 %end
@@ -94,3 +101,10 @@
     }
 }
 %end
+
+// Moved to Swift, registered under mangled names (Instagram v460)
+%ctor {
+    %init(
+        IGDirectThreadViewListAdapterDataSource = objc_getClass("_TtC39IGDirectThreadViewListAdapterDataSource39IGDirectThreadViewListAdapterDataSource")
+    );
+}

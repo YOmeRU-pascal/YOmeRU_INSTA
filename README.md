@@ -1,148 +1,162 @@
-# SCInsta
-A feature-rich tweak for Instagram on iOS!\
-`Version v1.1.1` | `Tested on Instagram 418.2.0`
+<div align="center">
 
----
+# YOmeRU_INSTA
+
+**iOS'ta Instagram için zengin özellikler sunan, Türkçe bir eklenti**<br>
+*A feature-rich Instagram tweak for iOS, in Turkish*
+
+![Version](https://img.shields.io/badge/version-1.1.1-0098fe)
+![Instagram](https://img.shields.io/badge/Instagram-460.0.0-e4405f)
+![iOS](https://img.shields.io/badge/iOS-16.5%2B-black)
+![Rootless](https://img.shields.io/badge/jailbreak-rootless-6e56cf)
+[![License](https://img.shields.io/badge/license-GPL--3.0-green)](LICENSE)
+
+[Türkçe](#türkçe) · [English](#english) · [Bağış / Donate](https://buymeacoffee.com/yomeru)
+
+</div>
 
 > [!NOTE]
-> ⚙️ &nbsp;To modify SCInsta's settings, check out [this section below](https://github.com/SoCuul/SCInsta#Opening-Tweak-Settings) for help\
-> ❓ &nbsp;If you have any questions or need help with the tweak, visit the [Discussions](https://github.com/SoCuul/SCInsta/discussions) tab
->
-> ✨ &nbsp;If you have a feature request, [click here](https://github.com/SoCuul/SCInsta/issues/new/choose)\
-> 🐛 &nbsp;If you have a bug report, [click here](https://github.com/SoCuul/SCInsta/issues/new/choose)
-> 
+> Bu proje, [SoCuul/SCInsta](https://github.com/SoCuul/SCInsta) projesinin değiştirilmiş bir sürümüdür (Aralık 2026).<br>
+> This is a modified version of [SoCuul/SCInsta](https://github.com/SoCuul/SCInsta) (December 2026).
 
 ---
 
-# Installation
->[!IMPORTANT]
-> Which type of device are you planning on installing this tweak on?
-> - Jailbroken/TrollStore device -> [Download pre-built tweak](https://github.com/SoCuul/SCInsta/releases/latest)
-> - Standard iOS device -> [Visit the wiki to create an IPA file](https://github.com/SoCuul/SCInsta/wiki/Building-IPA)
+# Türkçe
 
-# Features
-### General
-- Hide ads
-- Hide Meta AI
-- Copy description
-- Do not save recent searches
-- Use detailed (native) color picker
-- Enable liquid glass buttons
-- Enable teen app icons
-- IG Notes:
-  - Hide notes tray
-  - Hide friends map
-  - Enable note theming
-  - Custom note themes
-- Focus/Distractions
-  - No suggested users
-  - No suggested chats
-  - Hide trending searches
-  - Hide explore posts grid
+## Neler değişti?
 
-### Feed
-- Hide stories tray
-- Hide entire feed
-- No suggested posts
-- No suggested for you (accounts)
-- No suggested reels
-- No suggested threads posts
-- Disable video autoplay
+- Instagram **v460.0.0** için güncellendi: adı veya yeri değişen sınıf ve metotlar yenilendi.
+- Ayar menüsü, açıklamalar ve uyarılar Türkçeye çevrildi.
 
-### Reels
-- Modify tap controls
-- Always show progress scrubber
-- Disable auto-unmuting reels
-- Confirm reel refresh
-- Hide reels header
-- Hide reels blend button
-- Disable scrolling reels
-- Prevent doom scrolling (limit maximum viewable reels)
+## Gereksinimler
 
-### Saving
-- Download feed posts
-- Download reels
-- Download stories
-- Save profile picture
-- *Customize finger count for long-press*
-- *Customize hold time for long-press*
+- iOS 16.5 veya üzeri
+- Rootless jailbreak
+- Instagram v460.0.0 (diğer sürümlerde bazı özellikler çalışmayabilir)
 
-### Stories and messages
-- Keep deleted messages
-- Manually mark messages as seen
-- Disable typing status
-- Unlimited replay of direct stories
-- Disable view-once limitations
-- Disable screenshot detection
-- Disable story seen receipt
-- Disable instants creation
+## Kurulum
 
-### Navigation
-- Modify tab bar icon order
-- Modify swiping between tabs
-- Hiding tabs
-  - Hide feed tab
-  - Hide explore tab
-  - Hide reels tab
-  - Hide create tab
+1. [Releases](https://github.com/YOmeRU-pascal/YOmeRU_INSTA/releases) sayfasından `.deb` dosyasını indirin. Dosya yoksa [kaynaktan derleyin](#kaynaktan-derleme).
+2. Dosyayı Sileo veya Zebra gibi bir paket yöneticisiyle açıp kurun.
+3. Instagram'ı tamamen kapatıp yeniden açın.
 
-### Confirm actions
-- Confirm like: Posts/Stories
-- Confirm like: Reels
-- Confirm follow
-- Confirm repost
-- Confirm call
-- Confirm voice messages
-- Confirm follow requests
-- Confirm shh mode (disappearing messages)
-- Confirm posting comment
-- Confirm changing direct message theme
-- Confirm sticker interaction
+> [!IMPORTANT]
+> Paket kimliği SCInsta ile aynıdır (`com.socuul.scinsta`). SCInsta kuruluysa bu paket onun yerine geçer.
 
-### Optimization
-- Automatically clears unneeded cache folders, reducing the size of your Instagram installation
+## Ayarları açma
 
-# Opening Tweak Settings
+Profil sayfanızda sağ üstteki **üç çizgiye (☰) basılı tutun**.
 
-|                                             |                                             |
-|:-------------------------------------------:|:-------------------------------------------:|
-| <img src="https://i.imgur.com/uPMcugZ.png"> | <img src="https://i.imgur.com/ctIiL7i.png"> |
+## Özellikler
 
-# Building from source
-### Prerequisites
-- XCode + Command-Line Developer Tools
-- [Homebrew](https://brew.sh/#install)
-- [CMake](https://formulae.brew.sh/formula/cmake#default) (`brew install cmake`)
-- [Theos](https://theos.dev/docs/installation)
-- [cyan](https://github.com/asdfzxcvbn/pyzule-rw?tab=readme-ov-file#install-instructions) **\*only required for sideloading**
-- [ipapatch](https://github.com/asdfzxcvbn/ipapatch/releases/latest) **\*only required for sideloading**
+| Bölüm | Öne çıkanlar |
+|:--|:--|
+| **Genel** | Reklamları ve Meta AI'ı gizleme, açıklama kopyalama, son aramaları kaydetmeme, ayrıntılı renk seçici, özel not temaları |
+| **Akış** | Hikaye çubuğunu, önerilen gönderileri, hesapları ve Reels videolarını gizleme, otomatik oynatmayı kapatma |
+| **Reels** | Dokunma kontrolü, ilerleme çubuğu, kaydırma sınırı, üst çubuğu gizleme |
+| **Kaydetme** | Gönderi, Reels, hikaye ve profil fotoğrafı indirme |
+| **Hikayeler ve mesajlar** | Elle görüldü işaretleme, yazıyor bilgisini gizleme, görsel mesajları sınırsız oynatma, hikaye görüldü bilgisini gizleme |
+| **Gezinme** | Simge sırası, sekmeler arasında kaydırma, sekmeleri gizleme |
+| **İşlem onayları** | Beğeni, takip, arama, yorum, sesli mesaj ve daha fazlası için onay penceresi |
 
-### Setup
-1. Install iOS 16.2 frameworks for theos
-   1. [Click to download iOS SDKs](https://github.com/xybp888/iOS-SDKs/archive/refs/heads/master.zip)
-   2. Unzip, then copy the `iPhoneOS16.2.sdk` folder into `~/theos/sdks`
-2. Clone SCInsta repo from GitHub: `git clone --recurse-submodules https://github.com/SoCuul/SCInsta`
-3. **For sideloading**: Download a decrypted Instagram IPA from a trusted source, making sure to rename it to `com.burbn.instagram.ipa`.
-   Then create a folder called `packages` inside of the `SCInsta` folder, and move the Instagram IPA file into it. 
+## Bilinen eksikler
 
-### Run build script
+Aşağıdakiler menüde görünse de Instagram v460'ta çalışmaz veya kısmen çalışır:
+
+- Silinen mesajları saklama
+- Reels yenileme onayı ve kaydırma sınırının yenilemeyi engelleyen kısmı
+- Liquid Glass ayarları ve Instants ayarının bir kısmı
+- Meta AI'ın bazı düğmelerini gizleme
+- Bazı özellikler Instagram'ın İngilizce başlıklarını arar, bu yüzden Instagram başka bir dildeyken etkisiz kalabilir
+
+## Kaynaktan derleme
+
+[Theos](https://theos.dev/docs/installation) kurulu bir macOS, Linux veya WSL2 ortamı gerekir.
+
+1. [iOS SDK arşivinden](https://github.com/xybp888/iOS-SDKs) `iPhoneOS16.5.sdk` klasörünü `$THEOS/sdks` içine kopyalayın.
+2. Projeyi indirip derleyin:
+
 ```sh
-$ chmod +x build.sh
-$ ./build.sh <sideload/rootless/rootful>
+git clone --recurse-submodules https://github.com/YOmeRU-pascal/YOmeRU_INSTA.git
+cd YOmeRU_INSTA
+make package FINALPACKAGE=1 THEOS_PACKAGE_SCHEME=rootless
 ```
 
-# Contributing
-Contributions to this tweak are greatly appreciated. Feel free to create a pull request if you would like to contribute.
+Paket `packages/` klasöründe oluşur. WSL2'de proje `/mnt/c` altındaysa komuta `THEOS_STAGING_DIR=/tmp/scinsta-stage` ekleyin.
 
-If you do not have the technical knowledge to contribute to the codebase, improvements to the documentation are always welcome!
+---
 
-# Support the project
-SCInsta takes a lot of time to develop, as the Instagram app is ever-changing and difficult to keep up with. Additionally, I'm still a student which doesn't leave me much time to work on this tweak.
+# English
 
-If you'd like to support my work, you can donate to my [ko-fi page](https://ko-fi.com/socuul)!\
-There's many other ways to support this project however, by simply sharing a link to this tweak with others who would like it!
+## What changed?
 
-Seeing people use this tweak is what keeps me motivated to keep working on it ❤️
+- Updated for Instagram **v460.0.0**: renamed or moved classes and methods were replaced.
+- The settings menu, descriptions and alerts were translated into Turkish.
 
-# Credits
-- Huge thanks to [@BandarHL](https://github.com/BandarHL) for creating the original BHInstagram project, which SCInsta is based upon.
+## Requirements
+
+- iOS 16.5 or later
+- A rootless jailbreak
+- Instagram v460.0.0 (some features may not work on other versions)
+
+## Installation
+
+1. Download the `.deb` file from the [Releases](https://github.com/YOmeRU-pascal/YOmeRU_INSTA/releases) page. If there isn't one yet, [build it from source](#building-from-source).
+2. Open it with a package manager such as Sileo or Zebra and install it.
+3. Fully close Instagram, then open it again.
+
+> [!IMPORTANT]
+> The package identifier is the same as SCInsta's (`com.socuul.scinsta`). If SCInsta is installed, this package replaces it.
+
+## Opening the settings
+
+On your profile page, **hold down the three lines (☰)** at the top right.
+
+## Features
+
+| Section | Highlights |
+|:--|:--|
+| **General** | Hide ads and Meta AI, copy descriptions, don't save recent searches, detailed color picker, custom note themes |
+| **Feed** | Hide the stories tray and suggested posts, accounts and reels, disable autoplay |
+| **Reels** | Tap controls, progress bar, scrolling limit, hide the header |
+| **Saving** | Download posts, reels, stories and profile pictures |
+| **Stories and messages** | Mark messages as seen manually, hide typing status, unlimited replay of visual messages, hide story seen receipts |
+| **Navigation** | Icon order, swipe between tabs, hide tabs |
+| **Confirm actions** | Confirmation alerts for likes, follows, calls, comments, voice messages and more |
+
+## Known limitations
+
+These appear in the menu, but don't work or only partly work on Instagram v460:
+
+- Keeping deleted messages
+- Reels refresh confirmation, and the part of the scrolling limit that blocks refreshing
+- Liquid Glass options, and part of the Instants option
+- Hiding some Meta AI buttons
+- Some features look for Instagram's English headings, so they may have no effect when Instagram is in another language
+
+## Building from source
+
+You need macOS, Linux or WSL2 with [Theos](https://theos.dev/docs/installation) installed.
+
+1. Copy the `iPhoneOS16.5.sdk` folder from the [iOS SDK archive](https://github.com/xybp888/iOS-SDKs) into `$THEOS/sdks`.
+2. Clone and build the project:
+
+```sh
+git clone --recurse-submodules https://github.com/YOmeRU-pascal/YOmeRU_INSTA.git
+cd YOmeRU_INSTA
+make package FINALPACKAGE=1 THEOS_PACKAGE_SCHEME=rootless
+```
+
+The package is created in the `packages/` folder. On WSL2, if the project is under `/mnt/c`, add `THEOS_STAGING_DIR=/tmp/scinsta-stage` to the command.
+
+---
+
+## Emeği geçenler / Credits
+
+- **[SoCuul](https://github.com/SoCuul)**: SCInsta'nın geliştiricisi / developer of SCInsta
+- **[BandarHL](https://github.com/BandarHL)**: SCInsta'nın temel aldığı BHInstagram'ın geliştiricisi / creator of BHInstagram, which SCInsta is based on
+- **[YOmeRU](https://github.com/YOmeRU-pascal)**: Türkçe çeviri ve v460 uyarlaması / Turkish translation and v460 adaptation
+
+## Lisans / License
+
+[GPL-3.0](LICENSE). Instagram veya Meta ile bağlantılı değildir. / Not affiliated with Instagram or Meta.

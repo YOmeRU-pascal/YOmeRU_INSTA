@@ -121,10 +121,10 @@ BOOL dmVisualMsgsViewedButtonEnabled = false;
 %hook IGBugReportUploader
 - (id)initWithNetworker:(id)arg1
          pandoGraphQLService:(id)arg2
-             analyticsLogger:(id)arg3
-                userDefaults:(id)arg4
-         launcherSetProvider:(id)arg5
-shouldPersistLastBugReportId:(id)arg6
+                userDefaults:(id)arg3
+                 launcherSet:(id)arg4
+shouldPersistLastBugReportId:(BOOL)arg5
+        pendingQueueProvider:(id)arg6
 {
     return nil;
 }
@@ -137,15 +137,15 @@ shouldPersistLastBugReportId:(id)arg6
 
 // Disable screenshot logging/detection
 %hook IGDirectVisualMessageViewerSession
-- (id)visualMessageViewerController:(id)arg1 didDetectScreenshotForVisualMessage:(id)arg2 atIndex:(NSInteger)arg3 { NONVOID_HANDLESCREENSHOT(%orig); }
+- (void)visualMessageViewerController:(id)arg1 didDetectScreenshotForVisualMessage:(id)arg2 atIndex:(NSInteger)arg3 { VOID_HANDLESCREENSHOT(%orig); }
 %end
 
 %hook IGDirectVisualMessageReplayService
-- (id)visualMessageViewerController:(id)arg1 didDetectScreenshotForVisualMessage:(id)arg2 atIndex:(NSInteger)arg3 { NONVOID_HANDLESCREENSHOT(%orig); }
+- (void)visualMessageViewerController:(id)arg1 didDetectScreenshotForVisualMessage:(id)arg2 atIndex:(NSInteger)arg3 { VOID_HANDLESCREENSHOT(%orig); }
 %end
 
 %hook IGDirectVisualMessageReportService
-- (id)visualMessageViewerController:(id)arg1 didDetectScreenshotForVisualMessage:(id)arg2 atIndex:(NSInteger)arg3 { NONVOID_HANDLESCREENSHOT(%orig); }
+- (void)visualMessageViewerController:(id)arg1 didDetectScreenshotForVisualMessage:(id)arg2 atIndex:(NSInteger)arg3 { VOID_HANDLESCREENSHOT(%orig); }
 %end
 
 %hook IGDirectVisualMessageScreenshotSafetyLogger
@@ -173,7 +173,7 @@ shouldPersistLastBugReportId:(id)arg6
 - (void)screenshotObserverDidSeeActiveScreenCapture:(id)arg1 event:(NSInteger)arg2 { VOID_HANDLESCREENSHOT(%orig); }
 %end
 
-%hook IGStoryViewerViewController
+%hook IGStoryViewerScreenshotHandler
 - (void)screenshotObserverDidSeeScreenshotTaken:(id)arg1 { VOID_HANDLESCREENSHOT(%orig); }
 - (void)screenshotObserverDidSeeActiveScreenCapture:(id)arg1 event:(NSInteger)arg2 { VOID_HANDLESCREENSHOT(%orig); }
 %end
@@ -396,7 +396,7 @@ shouldPersistLastBugReportId:(id)arg6
         }
 
         // Hide notes tray
-        else if ([obj isKindOfClass:%c(IGDirectNotesTrayRowViewModel)]) {
+        else if ([obj isKindOfClass:%c(_TtC28IGDirectNotesViewModelsSwift29IGDirectNotesTrayRowViewModel)]) {
             if ([SCIUtils getBoolPref:@"hide_notes_tray"]) {
                 NSLog(@"[SCInsta] Hiding notes tray");
 
@@ -448,7 +448,7 @@ shouldPersistLastBugReportId:(id)arg6
             }
 
             // Meta AI suggested search results
-            else if ([obj isKindOfClass:%c(IGSearchResultViewModel)]) {
+            else if ([obj isKindOfClass:%c(_TtC18IGSearchViewModels23IGSearchResultViewModel)]) {
 
                 // itemType 6 is meta ai suggestions
                 if ([obj itemType] == 6) {
@@ -635,7 +635,7 @@ shouldPersistLastBugReportId:(id)arg6
 %end
 
 %hook IGSundialViewerVerticalUFI
-- (void)_didTapLikeButton:(id)arg1 {
+- (void)didTapLikeButton {
     if ([SCIUtils getBoolPref:@"like_confirm_reels"]) {
         NSLog(@"[SCInsta] Confirm reels like triggered");
 
@@ -646,7 +646,7 @@ shouldPersistLastBugReportId:(id)arg6
     }
 }
 
-- (void)_didLongPressLikeButton:(id)arg1 {
+- (void)didLongPressLikeButton:(id)arg1 {
     if ([SCIUtils getBoolPref:@"like_confirm_reels"]) {
         NSLog(@"[SCInsta] Confirm repost triggered (long press ignored)");
     }
@@ -655,7 +655,7 @@ shouldPersistLastBugReportId:(id)arg6
     }
 }
 
-- (void)_didTapRepostButton:(id)arg1 {
+- (void)didTapRepostButton {
     if ([SCIUtils getBoolPref:@"repost_confirm"]) {
         NSLog(@"[SCInsta] Confirm repost triggered");
 
@@ -666,7 +666,7 @@ shouldPersistLastBugReportId:(id)arg6
     }
 }
 
-- (void)_didLongPressRepostButton:(id)arg1 {
+- (void)didLongPressRepostButton:(id)arg1 {
     if ([SCIUtils getBoolPref:@"repost_confirm"]) {
         NSLog(@"[SCInsta] Confirm repost triggered (long press ignored)");
     }
@@ -713,3 +713,17 @@ shouldPersistLastBugReportId:(id)arg6
     return %orig;
 }
 %end
+
+// Moved to Swift, registered under mangled names (Instagram v460)
+%ctor {
+    %init(
+        IGDirectVisualMessageViewerSession = objc_getClass("_TtC34IGDirectVisualMessageViewerSession34IGDirectVisualMessageViewerSession"),
+        IGDirectVisualMessageReplayService = objc_getClass("_TtC31IGDirectVisualMessageServiceKit34IGDirectVisualMessageReplayService"),
+        IGDirectMediaViewerViewController = objc_getClass("_TtC27IGDirectMediaViewerKitSwift33IGDirectMediaViewerViewController"),
+        IGStoryViewerScreenshotHandler = objc_getClass("_TtC30IGStoryViewerScreenshotHandler30IGStoryViewerScreenshotHandler"),
+        IGDirectInboxListAdapterDataSource = objc_getClass("_TtC34IGDirectInboxListAdapterDataSource34IGDirectInboxListAdapterDataSource"),
+        IGSearchListKitDataSource = objc_getClass("_TtC15IGGenericSearch25IGSearchListKitDataSource"),
+        IGMainStoryTrayDataSource = objc_getClass("_TtC25IGMainStoryTrayDataSource25IGMainStoryTrayDataSource"),
+        IGSundialViewerVerticalUFI = objc_getClass("_TtC26IGSundialViewerVerticalUFI26IGSundialViewerVerticalUFI")
+    );
+}

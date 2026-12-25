@@ -48,15 +48,15 @@ static void initDownloaders () {
 
         photo = MSHookIvar<IGPhoto *>(_configuration, "_photo");
     }
-    else if ([self.delegate isKindOfClass:%c(IGFeedItemPagePhotoCell)]) {
-        IGFeedItemPagePhotoCell *pagePhotoCell = self.delegate;
+    else if ([self.delegate isKindOfClass:%c(_TtC18IGFeedItemPageCell23IGFeedItemPagePhotoCell)]) {
+        IGPostItem *pagePhotoPost = [SCIUtils getIvarForObj:self.delegate name:"pagePhotoPost"];
 
-        photo = pagePhotoCell.pagePhotoPost.photo;
+        if ([pagePhotoPost respondsToSelector:@selector(photo)]) photo = pagePhotoPost.photo;
     }
 
     NSURL *photoUrl = [SCIUtils getPhotoUrl:photo];
     if (!photoUrl) {
-        [SCIUtils showErrorHUDWithDescription:@"Could not extract photo url from post"];
+        [SCIUtils showErrorHUDWithDescription:@"Gönderideki fotoğrafın adresi alınamadı"];
         
         return;
     }
@@ -94,7 +94,7 @@ static void initDownloaders () {
 
     NSURL *videoUrl = [SCIUtils getVideoUrlForMedia:[self mediaCellFeedItem]];
     if (!videoUrl) {
-        [SCIUtils showErrorHUDWithDescription:@"Could not extract video url from post"];
+        [SCIUtils showErrorHUDWithDescription:@"Gönderideki videonun adresi alınamadı"];
 
         return;
     }
@@ -133,11 +133,9 @@ static void initDownloaders () {
 %new - (void)handleLongPress:(UILongPressGestureRecognizer *)sender {
     if (sender.state != UIGestureRecognizerStateBegan) return;
 
-    IGPhoto *_photo = MSHookIvar<IGPhoto *>(self, "_photo");
-
-    NSURL *photoUrl = [SCIUtils getPhotoUrl:_photo];
+    NSURL *photoUrl = [SCIUtils getPhotoUrl:[self currentPhoto]];
     if (!photoUrl) {
-        [SCIUtils showErrorHUDWithDescription:@"Could not extract photo url from reel"];
+        [SCIUtils showErrorHUDWithDescription:@"Reels fotoğrafının adresi alınamadı"];
 
         return;
     }
@@ -173,9 +171,13 @@ static void initDownloaders () {
 %new - (void)handleLongPress:(UILongPressGestureRecognizer *)sender {
     if (sender.state != UIGestureRecognizerStateBegan) return;
     
-    NSURL *videoUrl = [SCIUtils getVideoUrlForMedia:self.video];
+    // The cell no longer exposes its media, ask the reels feed for the one being played
+    IGSundialFeedViewController *feedVC = (IGSundialFeedViewController *)[SCIUtils nearestViewControllerForView:self];
+    id media = [feedVC respondsToSelector:@selector(currentPlaybackMediaAccess)] ? [feedVC currentPlaybackMediaAccess] : nil;
+
+    NSURL *videoUrl = [media isKindOfClass:%c(IGMedia)] ? [SCIUtils getVideoUrlForMedia:media] : nil;
     if (!videoUrl) {
-        [SCIUtils showErrorHUDWithDescription:@"Could not extract video url from reel"];
+        [SCIUtils showErrorHUDWithDescription:@"Reels videosunun adresi alınamadı"];
 
         return;
     }
@@ -216,7 +218,7 @@ static void initDownloaders () {
 
     NSURL *photoUrl = [SCIUtils getPhotoUrlForMedia:[self item]];
     if (!photoUrl) {
-        [SCIUtils showErrorHUDWithDescription:@"Could not extract photo url from story"];
+        [SCIUtils showErrorHUDWithDescription:@"Hikayedeki fotoğrafın adresi alınamadı"];
         
         return;
     }
@@ -255,7 +257,7 @@ static void initDownloaders () {
     NSURL *videoUrl = [SCIUtils getVideoUrlForMedia:self.item];
     
     if (!videoUrl) {
-        [SCIUtils showErrorHUDWithDescription:@"Could not extract video url from story"];
+        [SCIUtils showErrorHUDWithDescription:@"Hikayedeki videonun adresi alınamadı"];
 
         return;
     }
@@ -305,7 +307,7 @@ static void initDownloaders () {
         IGDirectVisualMessageViewerViewModeAwareDataSource *_dataSource = MSHookIvar<IGDirectVisualMessageViewerViewModeAwareDataSource *>(parentVC, "_dataSource");
         if (!_dataSource) return;
         
-        IGDirectVisualMessage *_currentMessage = MSHookIvar<IGDirectVisualMessage *>(_dataSource, "_currentMessage"); 
+        IGDirectVisualMessage *_currentMessage = [SCIUtils getIvarForObj:_dataSource name:"currentMessage"];
         if (!_currentMessage) return;
         
         IGVideo *rawVideo = _currentMessage.rawVideo;
@@ -315,7 +317,7 @@ static void initDownloaders () {
     }
     
     if (!videoUrl) {
-        [SCIUtils showErrorHUDWithDescription:@"Could not extract video url from story"];
+        [SCIUtils showErrorHUDWithDescription:@"Hikayedeki videonun adresi alınamadı"];
 
         return;
     }
@@ -363,6 +365,13 @@ static void initDownloaders () {
     initDownloaders();
     [imageDownloadDelegate downloadFileWithURL:imageUrl
                                  fileExtension:[[imageUrl lastPathComponent] pathExtension]
-                                      hudLabel:@"Loading"];
+                                      hudLabel:@"Yükleniyor"];
 }
 %end
+
+// Moved to Swift, registered under mangled names (Instagram v460)
+%ctor {
+    %init(
+        IGSundialViewerPhotoView = objc_getClass("_TtC32IGSundialViewerMediaDisplayViews24IGSundialViewerPhotoView")
+    );
+}

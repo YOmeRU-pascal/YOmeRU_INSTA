@@ -17,12 +17,12 @@
 
 // Follow button on profile page
 %hook IGFollowController
-- (void)_didPressFollowButton {
+- (void)didPressFollowButtonFromControlEvent {
     // Get user follow status (check if already following user)
-    NSInteger UserFollowStatus = self.user.followStatus;
+    IGUser *user = [SCIUtils getIvarForObj:self name:"_user"];
 
-    // Only show confirm dialog if user is not following
-    if (UserFollowStatus == 2) {
+    // Only show confirm dialog if user is not following (or if status is unknown)
+    if (![user respondsToSelector:@selector(followStatus)] || user.followStatus == 2) {
         CONFIRMFOLLOW(%orig);
     }
     else {
@@ -31,20 +31,15 @@
 }
 %end
 
-// Follow button on discover people page
-%hook IGDiscoverPeopleButtonGroupView
-- (void)_onFollowButtonTapped:(id)arg1 {
-    CONFIRMFOLLOW(%orig);
-}
-- (void)_onFollowingButtonTapped:(id)arg1 {
-    CONFIRMFOLLOW(%orig);
-}
-%end
-
 // Suggested for you (home feed & profile) follow button
 %hook IGHScrollAYMFCell
-- (void)_didTapAYMFActionButton {
-    CONFIRMFOLLOW(%orig);
+- (BOOL)_didTapAYMFActionButton:(id)arg1 {
+    if (![SCIUtils getBoolPref:@"follow_confirm"]) return %orig;
+
+    NSLog(@"[SCInsta] Confirm follow triggered");
+    [SCIUtils showConfirmation:^(void) { %orig; }];
+
+    return YES;
 }
 %end
 %hook IGHScrollAYMFActionButton
@@ -91,6 +86,9 @@ static void hooked_listSectionController(id self, SEL _cmd, id arg1, id arg2) {
 }
 
 %ctor {
+    // Moved to Swift, registered under a mangled name (Instagram v460)
+    %init(IGFollowController = objc_getClass("_TtC11IGFollowing18IGFollowController"));
+
     Class cls = objc_getClass("IGDirectDetailMembersKit.IGDirectThreadDetailsMembersListViewController");
     if (!cls) return;
 

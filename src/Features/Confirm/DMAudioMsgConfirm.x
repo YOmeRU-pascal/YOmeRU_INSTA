@@ -1,8 +1,8 @@
 #import "../../Utils.h"
 
 // Legacy hook (for non ai voices interface)
-%hook IGDirectThreadViewController
-- (void)voiceRecordViewController:(id)arg1 didRecordAudioClipWithURL:(id)arg2 waveform:(id)arg3 duration:(CGFloat)arg4 entryPoint:(NSInteger)arg5 {
+%hook IGDirectThreadViewVoiceController
+- (void)voiceRecordViewController:(id)arg1 didRecordAudioClipWithURL:(id)arg2 waveform:(id)arg3 duration:(CGFloat)arg4 entryPoint:(NSInteger)arg5 aiVoiceEffectApplied:(id)arg6 aiVoiceEffectType:(id)arg7 sendButtonTypeTapped:(NSInteger)arg8 {
     if ([SCIUtils getBoolPref:@"voice_message_confirm"]) {
         NSLog(@"[SCInsta] DM audio message confirm triggered");
 
@@ -14,8 +14,8 @@
 %end
 
 // Workaround until I can figure out how to stop long press recording from automatically sending
-%hook IGDirectComposer
-- (void)_didLongPressVoiceMessage:(id)arg1 {
+%hook IGDirectComposerButtonController
+- (void)_didLongPressVoiceMessageButton:(id)arg1 {
     if ([SCIUtils getBoolPref:@"voice_message_confirm"]) {
         return;
     } else {

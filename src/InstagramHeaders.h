@@ -91,6 +91,7 @@
 @interface IGMedia : IGBaseMedia
 @property(readonly) IGVideo *video;
 @property(readonly) IGPhoto *photo;
+- (BOOL)isSponsored;
 @end
 
 @interface IGPostItem : NSObject
@@ -151,12 +152,11 @@
 @end
 
 @interface IGSundialViewerVideoCell : UIView
-@property(readonly, nonatomic) IGMedia *video;
-
 - (void)addLongPressGestureRecognizer; // new
 @end
 
 @interface IGSundialViewerPhotoView : UIView
+- (IGPhoto *)currentPhoto;
 - (void)addLongPressGestureRecognizer; // new
 @end
 
@@ -358,7 +358,7 @@
 @end
 
 @interface IGStoryTextEntryViewController : UIViewController
-- (void)textViewControllerDidUpdateWithColor:(id)color colorSource:(NSInteger)source;
+- (void)textViewControllerDidUpdateWithColor:(id)color colorSource:(NSInteger)source textColorEffect:(id)effect;
 @end
 
 @interface IGStoryColorPaletteView : UIView
@@ -392,8 +392,8 @@
 @end
 
 @interface IGSundialViewerVerticalUFI : UIView
-- (void)_didTapLikeButton:(id)arg1;
-- (void)_didTapRepostButton:(id)arg1;
+- (void)didTapLikeButton;
+- (void)didTapRepostButton;
 @end
 
 @interface IGMainAppSurfaceIntent : NSObject
@@ -402,6 +402,7 @@
 
 @interface IGSundialFeedViewController : UIViewController
 - (void)refreshControlDidEndFinishLoadingAnimation:(id)arg1;
+- (id)currentPlaybackMediaAccess;
 @end
 
 @interface IGRefreshControl : UIControl
@@ -425,11 +426,12 @@
 + (id)defaultModelForExpressiveEmojiType:(id)arg1;
 @end
 
-@interface IGDirectNotesComposerViewController : UIViewController
+@interface IGDirectNotesThemeEditorController : NSObject
+- (IGNotesCustomThemeCreationModel *)selectedCustomThemeCreationModel;
 - (void)notesBubbleEditorViewControllerDidUpdateWithCustomThemeCreationModel:(id)model;
 @end
 
-@interface _TtC20IGDirectNotesUISwift41IGDirectNotesBubbleEditorColorPaletteView : UIView
+@interface _TtC26IGNotesBubbleCreationSwift41IGDirectNotesBubbleEditorColorPaletteView : UIView
 @property (nonatomic, copy) UIColor *backgroundColor; // new
 @property (nonatomic, copy) UIColor *textColor; // new
 @property (nonatomic, copy) NSString *emojiText; // new
@@ -438,8 +440,8 @@
 - (void)applySCICustomTheme:(NSString *)target; // new
 @end
 
-@interface _TtC20IGDirectNotesUISwift39IGDirectNotesBubbleEditorViewController : UIViewController
-@property (nonatomic) IGDirectNotesComposerViewController *delegate;
+@interface _TtC26IGNotesBubbleCreationSwift39IGDirectNotesBubbleEditorViewController : UIViewController
+@property (nonatomic) IGDirectNotesThemeEditorController *delegate;
 @end
 
 @interface IGDSBottomButtonsView : UIView
@@ -466,6 +468,9 @@
 @end
 
 @interface IGDirectThreadViewController : UIViewController
+@end
+
+@interface IGDirectThreadViewFeatureManager : NSObject
 - (void)markLastMessageAsSeen;
 @end
 

@@ -31,3 +31,10 @@
     return [filteredObjs copy];
 }
 %end
+
+// Moved to Swift, registered under mangled names (Instagram v460)
+%ctor {
+    %init(
+        IGDirectNotesTrayRowCell = objc_getClass("_TtC24IGDirectNotesTrayUISwift24IGDirectNotesTrayRowCell")
+    );
+}

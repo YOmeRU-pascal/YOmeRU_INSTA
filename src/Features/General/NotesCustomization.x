@@ -43,8 +43,8 @@ static char targetStaticRef[] = "target";
 }
 %end
 
-// Demangled name: IGDirectNotesUISwift.IGDirectNotesBubbleEditorColorPaletteView
-%hook _TtC20IGDirectNotesUISwift41IGDirectNotesBubbleEditorColorPaletteView
+// Demangled name: IGNotesBubbleCreationSwift.IGDirectNotesBubbleEditorColorPaletteView
+%hook _TtC26IGNotesBubbleCreationSwift41IGDirectNotesBubbleEditorColorPaletteView
 %property (nonatomic, copy) UIColor *backgroundColor;
 %property (nonatomic, copy) UIColor *textColor;
 %property (nonatomic, copy) NSString *emojiText;
@@ -85,7 +85,7 @@ static char targetStaticRef[] = "target";
         leftButton.translatesAutoresizingMaskIntoConstraints = NO;
         leftButton.tintColor = [SCIUtils SCIColor_Primary];
 
-        NSMutableAttributedString *attrTitleLeft = [[NSMutableAttributedString alloc] initWithString:@"Background"];
+        NSMutableAttributedString *attrTitleLeft = [[NSMutableAttributedString alloc] initWithString:@"Arka plan"];
         [attrTitleLeft addAttribute:NSFontAttributeName
                           value:[UIFont systemFontOfSize:14 weight:UIFontWeightSemibold]
                           range:NSMakeRange(0, attrTitleLeft.length)
@@ -103,7 +103,7 @@ static char targetStaticRef[] = "target";
         middleButton.translatesAutoresizingMaskIntoConstraints = NO;
         middleButton.tintColor = [SCIUtils SCIColor_Primary];
 
-        NSMutableAttributedString *attrTitleMiddle = [[NSMutableAttributedString alloc] initWithString:@"Text"];
+        NSMutableAttributedString *attrTitleMiddle = [[NSMutableAttributedString alloc] initWithString:@"Metin"];
         [attrTitleMiddle addAttribute:NSFontAttributeName
                           value:[UIFont systemFontOfSize:14 weight:UIFontWeightSemibold]
                           range:NSMakeRange(0, attrTitleMiddle.length)
@@ -130,22 +130,22 @@ static char targetStaticRef[] = "target";
         [rightButton sizeToFit];
 
         [rightButton addAction:[UIAction actionWithHandler:^(__kindof UIAction * _Nonnull action) {
-            UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"Enter Emoji Text"
-                                                                           message:@"Click the Apply button after this to see the emoji"
+            UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"Emoji girin"
+                                                                           message:@"Emojiyi görmek için ardından Uygula düğmesine dokunun"
                                                                     preferredStyle:UIAlertControllerStyleAlert];
             
             [alert addTextFieldWithConfigurationHandler:^(UITextField *textField) {
-                textField.placeholder = @"Type emoji...";
+                textField.placeholder = @"Emoji yazın...";
             }];
             
-            [alert addAction:[UIAlertAction actionWithTitle:@"OK"
+            [alert addAction:[UIAlertAction actionWithTitle:@"Tamam"
                                                       style:UIAlertActionStyleDefault
                                                     handler:^(UIAlertAction *action) {
                 self.emojiText = alert.textFields[0].text;
                 [self applySCICustomTheme:@"Emoji"];
             }]];
             
-            [alert addAction:[UIAlertAction actionWithTitle:@"Cancel"
+            [alert addAction:[UIAlertAction actionWithTitle:@"Vazgeç"
                                                       style:UIAlertActionStyleCancel
                                                     handler:nil]];
             
@@ -192,7 +192,7 @@ static char targetStaticRef[] = "target";
     UIColorPickerViewController *colorPickerController = [[UIColorPickerViewController alloc] init];
 
     colorPickerController.delegate = (id<UIColorPickerViewControllerDelegate>)self; // cast to suppress warnings
-    colorPickerController.title = [NSString stringWithFormat:@"%@ color", target];
+    colorPickerController.title = [target isEqualToString:@"Background"] ? @"Arka plan rengi" : @"Metin rengi";
     colorPickerController.modalPresentationStyle = UIModalPresentationPopover;
     colorPickerController.supportsAlpha = NO;
 
@@ -224,7 +224,7 @@ static char targetStaticRef[] = "target";
                         didSelectColor:(UIColor *)color
                           continuously:(BOOL)continuously
 {
-    _TtC20IGDirectNotesUISwift41IGDirectNotesBubbleEditorColorPaletteView *bubbleEditorVC = [SCIUtils nearestViewControllerForView:self];
+    _TtC26IGNotesBubbleCreationSwift41IGDirectNotesBubbleEditorColorPaletteView *bubbleEditorVC = [SCIUtils nearestViewControllerForView:self];
     
     NSString *target = objc_getAssociatedObject(bubbleEditorVC, &targetStaticRef);
     if (!target) return;
@@ -242,14 +242,14 @@ static char targetStaticRef[] = "target";
 
 %new - (void)applySCICustomTheme:(NSString *)target {
     // Get notes composer vc
-    _TtC20IGDirectNotesUISwift39IGDirectNotesBubbleEditorViewController *parentVC = [SCIUtils nearestViewControllerForView:self];
+    _TtC26IGNotesBubbleCreationSwift39IGDirectNotesBubbleEditorViewController *parentVC = [SCIUtils nearestViewControllerForView:self];
     if (!parentVC) return;
 
-    IGDirectNotesComposerViewController *composerVC = parentVC.delegate;
-    if (!composerVC) return;
+    IGDirectNotesThemeEditorController *themeEditor = parentVC.delegate;
+    if (![themeEditor respondsToSelector:@selector(selectedCustomThemeCreationModel)]) return;
 
     // Get current theme model
-    IGNotesCustomThemeCreationModel *model = [composerVC valueForKey:@"_selectedCustomThemeCreationModel"];
+    IGNotesCustomThemeCreationModel *model = [themeEditor selectedCustomThemeCreationModel];
     if (!model) {
         // Create new note theme model
         model = [[%c(IGNotesCustomThemeCreationModel) alloc] init];
@@ -257,7 +257,6 @@ static char targetStaticRef[] = "target";
     }
 
     //SCILog(@"Current note theme model: %@", model);
-    [model setValue:[composerVC valueForKey:@"_composerText"] forKey:@"customEmoji"];
 
     // Update saved color target
     if ([target isEqualToString:@"Background"]) {
@@ -274,7 +273,7 @@ static char targetStaticRef[] = "target";
     //SCILog(@"Updated note theme model: %@", model);
 
     // Apply custom notes theme
-    [composerVC notesBubbleEditorViewControllerDidUpdateWithCustomThemeCreationModel:model];
+    [themeEditor notesBubbleEditorViewControllerDidUpdateWithCustomThemeCreationModel:model];
 
     // Enable apply/cancel buttons
     UIView *parentVCView = [parentVC view];
@@ -291,3 +290,10 @@ static char targetStaticRef[] = "target";
     }];
 }
 %end
+
+// Moved to Swift, registered under mangled names (Instagram v460)
+%ctor {
+    %init(
+        IGDirectNotesCreationView = objc_getClass("_TtC25IGDirectNotesCreationView25IGDirectNotesCreationView")
+    );
+}

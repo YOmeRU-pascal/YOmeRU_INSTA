@@ -11,3 +11,10 @@
     }
 }
 %end
+
+// Moved to Swift, registered under mangled names (Instagram v460)
+%ctor {
+    %init(
+        IGSundialViewerNavigationBarOld = objc_getClass("_TtC33IGSundialViewerNavigationBarSwift28IGSundialViewerNavigationBar")
+    );
+}

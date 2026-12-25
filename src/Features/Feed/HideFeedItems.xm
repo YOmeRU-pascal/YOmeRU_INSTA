@@ -20,7 +20,7 @@ static NSArray *removeItemsInList(NSArray *list, BOOL isFeed) {
             }
 
             // Suggested stories (carousel)
-            if ([obj isKindOfClass:%c(IGInFeedStoriesTrayModel)]) {
+            if ([obj isKindOfClass:%c(_TtC15IGInFeedStories24IGInFeedStoriesTrayModel)]) {
                 NSLog(@"[SCInsta] Hiding suggested stories carousel");
 
                 continue;
@@ -97,7 +97,7 @@ static NSArray *removeItemsInList(NSArray *list, BOOL isFeed) {
         // Remove ads
         if ([SCIUtils getBoolPref:@"hide_ads"]) {
             if (
-                ([obj isKindOfClass:%c(IGFeedItem)] && ([obj isSponsored] || [obj isSponsoredApp]))
+                ([obj isKindOfClass:%c(IGMedia)] && [(IGMedia *)obj isSponsored])
                 || ([obj isKindOfClass:%c(IGDiscoveryGridItem)] && [[obj model] isKindOfClass:%c(IGAdItem)])
                 || [obj isKindOfClass:%c(IGAdItem)]
             ) {
@@ -257,15 +257,6 @@ static NSArray *removeItemsInList(NSArray *list, BOOL isFeed) {
 }
 %end
 // "Sponsored" posts on discover/search page
-%hook IGExploreListKitDataSource
-- (NSArray *)objectsForListAdapter:(id)arg1 {
-    if ([SCIUtils getBoolPref:@"hide_ads"]) {
-        return removeItemsInList(%orig, NO);
-    }
-
-    return %orig;
-}
-%end
 // Demangled name: IGExploreViewControllerSwift.IGExploreListKitDataSource
 %hook _TtC28IGExploreViewControllerSwift26IGExploreListKitDataSource
 - (NSArray *)objectsForListAdapter:(id)arg1 {
@@ -315,7 +306,7 @@ static NSArray *removeItemsInList(NSArray *list, BOOL isFeed) {
 
 // Hide "suggested for you" text at end of feed
 %hook IGEndOfFeedDemarcatorCellTopOfFeed
-- (void)configureWithViewConfig:(id)arg1 {
+- (void)configureWithViewConfig:(id)arg1 mediaConsumerRoot:(id)arg2 {
     %orig;
 
     if ([SCIUtils getBoolPref:@"no_suggested_post"]) {
@@ -332,3 +323,12 @@ static NSArray *removeItemsInList(NSArray *list, BOOL isFeed) {
     return;
 }
 %end
+
+// Moved to Swift, registered under mangled names (Instagram v460)
+%ctor {
+    %init(
+        IGSundialFeedDataSource = objc_getClass("_TtC23IGSundialFeedDataSource23IGSundialFeedDataSource"),
+        IGContextualFeedViewController = objc_getClass("_TtC30IGContextualFeedViewController30IGContextualFeedViewController"),
+        IGChainingFeedViewController = objc_getClass("_TtC18IGPostChainingFeed28IGChainingFeedViewController")
+    );
+}

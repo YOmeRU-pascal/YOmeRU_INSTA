@@ -28,7 +28,7 @@
 
 // Liking posts
 %hook IGUFIButtonBarView
-- (void)_onLikeButtonPressed:(id)arg1 {
+- (void)_onLikeButtonPressed {
     CONFIRMPOSTLIKE(%orig);
 }
 %end
@@ -38,7 +38,7 @@
 }
 %end
 %hook IGVideoPlayerOverlayContainerView
-- (void)_handleDoubleTapGesture:(id)arg1 {
+- (void)handleDoubleTapGesture:(id)arg1 {
     CONFIRMPOSTLIKE(%orig);
 }
 %end
@@ -48,10 +48,12 @@
 - (void)controlsOverlayControllerDidTapLikeButton:(id)arg1 {
     CONFIRMREELSLIKE(%orig);
 }
-- (void)controlsOverlayControllerDidLongPressLikeButton:(id)arg1 gestureRecognizer:(id)arg2 {
+- (void)gestureController:(id)arg1 didObserveDoubleTap:(id)arg2 {
     CONFIRMREELSLIKE(%orig);
 }
-- (void)gestureController:(id)arg1 didObserveDoubleTap:(id)arg2 {
+%end
+%hook IGSundialViewerControlsOverlayController
+- (void)controlsOverlayViewDidLongPressLikeButton:(id)arg1 gestureRecognizer:(id)arg2 {
     CONFIRMREELSLIKE(%orig);
 }
 %end
@@ -116,7 +118,7 @@
 
     if (![SCIUtils getBoolPref:@"like_confirm"]) return;
 
-    UIButton *likeButton = [self valueForKey:@"likeButton"];
+    UIButton *likeButton = [SCIUtils getIvarForObj:self name:"likeButton"];
     if (!likeButton) return;
 
     // 129115 = L(12) I(9) K(11) E(5)
@@ -148,3 +150,12 @@
     CONFIRMPOSTLIKE(%orig);
 }
 %end
+
+// Moved to Swift, registered under mangled names (Instagram v460)
+%ctor {
+    %init(
+        IGVideoPlayerOverlayContainerView = objc_getClass("_TtC25IGModernFeedVideoOverlays33IGVideoPlayerOverlayContainerView"),
+        IGCommentCellController = objc_getClass("_TtC23IGCommentCellController23IGCommentCellController"),
+        IGStoryFullscreenDefaultFooterView = objc_getClass("_TtC20IGStoryDefaultFooter34IGStoryFullscreenDefaultFooterView")
+    );
+}

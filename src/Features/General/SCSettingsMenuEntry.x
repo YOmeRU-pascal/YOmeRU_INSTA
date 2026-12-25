@@ -6,7 +6,7 @@
 - (void)didMoveToWindow {
     %orig;
 
-    if ([self.accessibilityIdentifier isEqualToString:@"profile-more-button"]) {
+    if ([[self accessibilityIdentifier] isEqualToString:@"profile-more-button"]) {
         [self addLongPressGestureRecognizer];
     }
 
@@ -14,12 +14,22 @@
 }
 
 %new - (void)addLongPressGestureRecognizer {
-    if ([self.gestureRecognizers count] == 0) {
-        NSLog(@"[SCInsta] Adding tweak settings long press gesture recognizer");
+    // didMoveToWindow fires repeatedly, only add once
+    static char didAddLongPress;
+    if (objc_getAssociatedObject(self, &didAddLongPress)) return;
+    objc_setAssociatedObject(self, &didAddLongPress, @YES, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
 
-        UILongPressGestureRecognizer *longPress = [[UILongPressGestureRecognizer alloc] initWithTarget:self action:@selector(handleLongPress:)];
-        [self addGestureRecognizer:longPress];
+    NSLog(@"[SCInsta] Adding tweak settings long press gesture recognizer");
+
+    UILongPressGestureRecognizer *longPress = [[UILongPressGestureRecognizer alloc] initWithTarget:self action:@selector(handleLongPress:)];
+    longPress.minimumPressDuration = 0.3;
+
+    // Instagram has its own long press on this button, take precedence over it
+    for (UIGestureRecognizer *existing in [self gestureRecognizers]) {
+        [existing requireGestureRecognizerToFail:longPress];
     }
+
+    [self addGestureRecognizer:longPress];
 }
 %new - (void)handleLongPress:(UILongPressGestureRecognizer *)sender {
     if (sender.state != UIGestureRecognizerStateBegan) return;
@@ -56,3 +66,10 @@
     [SCIUtils showSettingsVC:[self window]];
 }
 %end
+
+// Moved to Swift, registered under mangled names (Instagram v460)
+%ctor {
+    %init(
+        IGBadgedNavigationButton = objc_getClass("_TtC19IGProfileNavigation24IGBadgedNavigationButton")
+    );
+}

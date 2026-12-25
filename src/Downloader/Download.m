@@ -20,7 +20,7 @@
 - (void)downloadFileWithURL:(NSURL *)url fileExtension:(NSString *)fileExtension hudLabel:(NSString *)hudLabel {
     // Show progress gui
     self.hud = [[JGProgressHUD alloc] init];
-    self.hud.textLabel.text = hudLabel != nil ? hudLabel : @"Downloading";
+    self.hud.textLabel.text = hudLabel != nil ? hudLabel : @"İndiriliyor";
 
     if (self.showProgress) {
         JGProgressHUDRingIndicatorView *indicatorView = [[JGProgressHUDRingIndicatorView alloc] init ];
@@ -28,7 +28,7 @@
         indicatorView.ringWidth = 3.5;
 
         self.hud.indicatorView = indicatorView;
-        self.hud.detailTextLabel.text = [NSString stringWithFormat:@"00%% Complete"];
+        self.hud.detailTextLabel.text = [NSString stringWithFormat:@"%%00 tamamlandı"];
 
         // Allow dismissing longer downloads (requiring progress updates)
         __weak typeof(self) weakSelf = self;
@@ -62,7 +62,7 @@
     if (self.showProgress) {
         dispatch_async(dispatch_get_main_queue(), ^{
             [self.hud setProgress:progress animated:false];
-            self.hud.detailTextLabel.text = [NSString stringWithFormat:@"%02d%% Complete", (int)(progress * 100)];
+            self.hud.detailTextLabel.text = [NSString stringWithFormat:@"%%%02d tamamlandı", (int)(progress * 100)];
         });
     }
 }
@@ -71,7 +71,7 @@
         // Check if it actually errored (not cancelled)
         if (error && error.code != NSURLErrorCancelled) {
             NSLog(@"[SCInsta] Download: Download failed with error: \"%@\"", error);
-            [SCIUtils showErrorHUDWithDescription:@"Error, try again later"];
+            [SCIUtils showErrorHUDWithDescription:@"Bir hata oluştu, daha sonra tekrar deneyin"];
         }
     });
 }

@@ -2,7 +2,7 @@
 
 %hook IGDirectThreadCallButtonsCoordinator
 // Voice Call
-- (void)_didTapAudioButton:(id)arg1 {
+- (void)_didTapAudioButton {
     if ([SCIUtils getBoolPref:@"call_confirm"]) {
         NSLog(@"[SCInsta] Call confirm triggered");
 
@@ -13,7 +13,7 @@
 }
 
 // Video Call
-- (void)_didTapVideoButton:(id)arg1 {
+- (void)_didTapVideoButton {
     if ([SCIUtils getBoolPref:@"call_confirm"]) {
         NSLog(@"[SCInsta] Call confirm triggered");
         

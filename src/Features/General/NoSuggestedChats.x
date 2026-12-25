@@ -17,3 +17,10 @@
     return %orig;
 }
 %end
+
+// Moved to Swift, registered under mangled names (Instagram v460)
+%ctor {
+    %init(
+        IGDirectInboxHeaderSectionController = objc_getClass("_TtC19IGDirectInboxHeader36IGDirectInboxHeaderSectionController")
+    );
+}

@@ -4,7 +4,20 @@
 // Direct
 
 // Meta AI button functionality on direct search bar
-%hook IGDirectInboxViewController
+%hook IGDirectInboxSearchController
+- (void)searchBarMetaAIButtonTappedOnSearchBar:(id)arg1 {
+    if ([SCIUtils getBoolPref:@"hide_meta_ai"])
+{
+        NSLog(@"[SCInsta] Hiding meta ai: direct search bar functionality");
+
+        return;
+    }
+    
+    return %orig;
+}
+%end
+
+%hook IGDirectInboxSearchBarPresenter
 - (void)searchBarMetaAIButtonTappedOnSearchBar:(id)arg1 {
     if ([SCIUtils getBoolPref:@"hide_meta_ai"])
 {
@@ -110,10 +123,12 @@
              capabilities:(id)arg3
            threadMetadata:(id)arg4
             messageSender:(id)arg5
-    threadAnalyticsLogger:(id)arg6
-     multimodalPerfLogger:(id)arg7
-     localSendSpeedLogger:(id)arg8
-   sendAttributionFactory:(id)arg9 
+   cutoutOptimisticSender:(id)arg6
+cutoutStickerFactorySender:(id)arg7
+    threadAnalyticsLogger:(id)arg8
+     multimodalPerfLogger:(id)arg9
+     localSendSpeedLogger:(id)arg10
+   sendAttributionFactory:(id)arg11
 {
     if ([SCIUtils getBoolPref:@"hide_meta_ai"]) {
         NSLog(@"[SCInsta] Hiding meta ai: imagine tile in media picker");
@@ -128,29 +143,31 @@
         }
     }
 
-    return %orig(arg1, [config copy], arg3, arg4, arg5, arg6, arg7, arg8, arg9);
+    return %orig(arg1, [config copy], arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10, arg11);
 }
 %end
 
 // Write with meta ai in message composer
 %hook IGDirectComposer
 - (id)initWithLayoutSpecProvider:(id)arg1
-        userLauncherSetProviding:(id)arg2
+                     userSession:(id)arg2
+                    mobileConfig:(id)arg3
                           config:(IGDirectComposerConfig *)config
-                           style:(id)arg4
-                            text:(id)arg5
+                           style:(id)arg5
+                            text:(id)arg6
 {
-    return %orig(arg1, arg2, [self patchConfig:config], arg4, arg5);
+    return %orig(arg1, arg2, arg3, [self patchConfig:config], arg5, arg6);
 }
 
 - (id)initWithLayoutSpecProvider:(id)arg1
-        userLauncherSetProviding:(id)arg2
+                     userSession:(id)arg2
+                    mobileConfig:(id)arg3
                           config:(IGDirectComposerConfig *)config
-                           style:(id)arg4
-                            text:(id)arg5
-           shouldUpdateModeLater:(BOOL)arg6
+                           style:(id)arg5
+                            text:(id)arg6
+           shouldUpdateModeLater:(BOOL)arg7
 {
-    return %orig(arg1, arg2, [self patchConfig:config], arg4, arg5, arg6);
+    return %orig(arg1, arg2, arg3, [self patchConfig:config], arg5, arg6, arg7);
 }
 
 - (void)setConfig:(IGDirectComposerConfig *)config {
@@ -217,16 +234,18 @@
                             isMusicSticker:(_Bool)arg5
                           directNuxManager:(id)arg6
                        sessionUserDefaults:(id)arg7
-                               launcherSet:(id)arg8
+                              mobileConfig:(id)arg8
                                userSession:(id)arg9
                                 tapHandler:(id)arg10
+                      moreSubmenuTapHandler:(id)arg11
+                  moreSubmenuItemTapHandler:(id)arg12
 {
     // 31: Restyle
     // 41: Make AI image
     NSPredicate *predicate = [NSPredicate predicateWithFormat:@"NOT (SELF IN %@)", @[ @(31), @(41) ]];
     NSArray *newOptions = [options filteredArrayUsingPredicate:predicate];
 
-    return %orig([newOptions copy], arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10);
+    return %orig([newOptions copy], arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10, arg11, arg12);
 }
 %end
 
@@ -290,8 +309,8 @@
 
 // "Click to summarize" pill under DM navigation bar
 %hook IGDirectThreadViewMetaAISummaryFeatureController
-- (id)initWithUserSession:(id)arg1 mutableStateProvider:(id)arg2 threadViewControllerFeatureDelegate:(id)arg3 presentingViewController:(id)arg4 {
-    return nil;
+- (void)setupInThreadFloatingButtonCoordinatorIfNeededForNewMessagesSeparatorViewModel:(id)arg1 messageListContainerView:(id)arg2 headerView:(id)arg3 {
+    return;
 }
 %end
 
@@ -346,27 +365,15 @@
 // Reels/Sundial
 
 // Suggested AI searches in comment section
-%hook IGCommentThreadAICarousel
-- (id)initWithLauncherSet:(id)arg1 hasSearchPrefix:(BOOL)arg2 {
-    if ([SCIUtils getBoolPref:@"hide_meta_ai"]) {
-        NSLog(@"[SCInsta] Hiding meta ai: suggested ai searches comment carousel");
-
-        return nil;
-    }
-
-    return %orig;
-}
-%end
-
 %hook _TtC34IGCommentThreadAICarouselPillSwift30IGCommentThreadAICarouselSwift
-- (id)initWithLauncherSet:(id)arg1 hasSearchPrefix:(BOOL)arg2 {
+- (void)didMoveToWindow {
+    %orig;
+
     if ([SCIUtils getBoolPref:@"hide_meta_ai"]) {
         NSLog(@"[SCInsta] Hiding meta ai: suggested ai searches comment carousel");
 
-        return nil;
+        [(UIView *)self removeFromSuperview];
     }
-
-    return %orig;
 }
 %end
 
@@ -395,8 +402,8 @@
 
 // AI generated fonts in text entry
 %hook IGCreationTextToolView
-- (id)initWithMenuConfiguration:(unsigned long long)configuration userSession:(id)session creationEntryPoint:(long long)point isAIFontsEnabled:(_Bool)enabled genAINuxManager:(id)manager showFontBadge:(_Bool)badge {
-    return %orig(configuration, session, point, [SCIUtils getBoolPref:@"hide_meta_ai"] ? false : enabled, manager, badge);
+- (id)initWithMenuConfiguration:(unsigned long long)configuration launcherSet:(id)launcherSet creationEntryPoint:(long long)point isAIFontsEnabled:(_Bool)enabled genAINuxManager:(id)manager showFontBadge:(_Bool)badge {
+    return %orig(configuration, launcherSet, point, [SCIUtils getBoolPref:@"hide_meta_ai"] ? false : enabled, manager, badge);
 }
 %end
 
@@ -469,7 +476,7 @@
 
             // placeholder
             @try {
-                [config setValue:@"Search" forKey:@"placeholder"];
+                [config setValue:@"Ara" forKey:@"placeholder"];
             }
             @catch (NSException *exception) {
                 NSLog(@"[SCInsta] WARNING: %@\n\nFull object: %@", exception.reason, config);
@@ -570,3 +577,15 @@
     return [filteredObjs copy];
 }
 %end
+
+// Moved to Swift, registered under mangled names (Instagram v460)
+%ctor {
+    %init(
+        IGDirectInboxSearchBarPresenter = objc_getClass("_TtC31IGDirectInboxSearchBarPresenter31IGDirectInboxSearchBarPresenter"),
+        IGDirectInboxNavigationHeaderView = objc_getClass("_TtC33IGDirectInboxNavigationHeaderView33IGDirectInboxNavigationHeaderView"),
+        IGDirectMediaPickerViewController = objc_getClass("_TtC19IGDirectMediaPicker33IGDirectMediaPickerViewController"),
+        IGDirectComposer = objc_getClass("_TtC16IGDirectComposer16IGDirectComposer"),
+        IGDirectThreadViewMetaAISummaryFeatureController = objc_getClass("_TtC48IGDirectThreadViewMetaAISummaryFeatureController48IGDirectThreadViewMetaAISummaryFeatureController"),
+        IGCreationTextToolView = objc_getClass("_TtC30IGStoryPostCaptureTextControls22IGCreationTextToolView")
+    );
+}

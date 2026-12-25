@@ -45,7 +45,7 @@
                          IGRefreshControl *_refreshControl = MSHookIvar<IGRefreshControl *>(self, "_refreshControl");
                          [self refreshControlDidEndFinishLoadingAnimation:_refreshControl];
                      }
-                             title:@"Refresh Reels"];
+                             title:@"Reels yenilensin mi?"];
     } else {
         return %orig(arg1, arg2);
     }
@@ -64,9 +64,9 @@
         %orig(button);
     }
 }
-- (void)_didUnplugHeadphones:(id)headphones {
+- (void)_didUnplugHeadphones {
     if (![SCIUtils getBoolPref:@"disable_auto_unmuting_reels"]) {
-        %orig(headphones);
+        %orig;
     }
 }
 %end

@@ -238,6 +238,7 @@
                     user:(id)arg9
    sponsoredInfoProvider:(id)arg10
   profileBackgroundColor:(id)arg11
+      isYourToolsEnabled:(BOOL)arg12
 {
     NSArray *rows = arg2;
     NSOrderedSet *allActions = [arg3 copy];
@@ -258,6 +259,13 @@
         rows = [filteredRows copy];
     }
 
-    return %orig(arg1, rows, allActions, overflowActions, arg5, arg6, arg7, arg8, arg9, arg10, arg11);
+    return %orig(arg1, rows, allActions, overflowActions, arg5, arg6, arg7, arg8, arg9, arg10, arg11, arg12);
 }
 %end
+
+// Moved to Swift, registered under mangled names (Instagram v460)
+%ctor {
+    %init(
+        IGProfileHeaderView = objc_getClass("_TtC15IGProfileHeader19IGProfileHeaderView")
+    );
+}

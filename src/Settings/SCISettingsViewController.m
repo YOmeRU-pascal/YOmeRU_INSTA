@@ -70,11 +70,11 @@ static char rowStaticRef[] = "row";
     [super viewWillDisappear:animated];
     
     if (![[[NSUserDefaults standardUserDefaults] objectForKey:@"SCInstaFirstRun"] isEqualToString:SCIVersionString]) {
-        UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"SCInsta Settings Info"
-                                                                       message:@"In the future: Hold down on the three lines at the top right of your profile page, to re-open SCInsta settings."
+        UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"YOmeRU_INSTA Ayarları"
+                                                                       message:@"YOmeRU_INSTA ayarlarını yeniden açmak için profil sayfanızın sağ üstündeki üç çizgiye basılı tutun."
                                                                 preferredStyle:UIAlertControllerStyleAlert];
         
-        [alert addAction:[UIAlertAction actionWithTitle:@"I understand!"
+        [alert addAction:[UIAlertAction actionWithTitle:@"Anladım"
                                                   style:UIAlertActionStyleDefault
                                                 handler:nil]];
         

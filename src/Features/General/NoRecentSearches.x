@@ -16,20 +16,11 @@
 
 // Most in-app search bars
 %hook IGRecentSearchStore
-- (id)initWithDiskManager:(id)arg1 recentSearchStoreConfiguration:(id)arg2 {
-    if ([SCIUtils getBoolPref:@"no_recent_searches"]) {
-        NSLog(@"[SCInsta] Disabling recent searches");
-
-        return nil;
-    }
-
-    return %orig;
-}
 - (BOOL)addItem:(id)arg1 {
     if ([SCIUtils getBoolPref:@"no_recent_searches"]) {
         NSLog(@"[SCInsta] Disabling recent searches");
 
-        return nil;
+        return NO;
     }
 
     return %orig;
@@ -38,7 +29,7 @@
 
 // Recent dm message recipients search bar
 %hook IGDirectRecipientRecentSearchStorage
-- (id)initWithDiskManager:(id)arg1 directCache:(id)arg2 userStore:(id)arg3 currentUser:(id)arg4 featureSets:(id)arg5 {
+- (id)initWithDiskManager:(id)arg1 directRepo:(id)arg2 launcherSet:(id)arg3 {
     if ([SCIUtils getBoolPref:@"no_recent_searches"]) {
         NSLog(@"[SCInsta] Disabling recent searches");
 
@@ -48,3 +39,11 @@
     return %orig;
 }
 %end
+
+// Moved to Swift, registered under mangled names (Instagram v460)
+%ctor {
+    %init(
+        IGSearchEntityRouter = objc_getClass("_TtC20IGSearchEntityRouter20IGSearchEntityRouter"),
+        IGRecentSearchStore = objc_getClass("_TtC19IGRecentSearchStore19IGRecentSearchStore")
+    );
+}

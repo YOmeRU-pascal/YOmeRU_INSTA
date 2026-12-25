@@ -55,3 +55,10 @@ livecontainer
 
 src/**/wip.x
 src/**/wip.xm
+
+# Large local files used for analysis
+*.ipa
+ig_headers/
+
+# Temporary scripts
+*.py
