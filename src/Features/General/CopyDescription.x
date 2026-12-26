@@ -21,6 +21,14 @@
 %new - (void)handleLongPress:(UILongPressGestureRecognizer *)sender {
     if (sender.state != UIGestureRecognizerStateBegan) return;
 
+    // Comments have their own copy button in the long press menu
+    if ([SCIUtils getBoolPref:@"copy_comment"]) {
+        Class commentCell = objc_getClass("_TtC14IGCommentCells13IGCommentCell");
+        for (UIView *view = self; view; view = view.superview) {
+            if (commentCell && [view isKindOfClass:commentCell]) return;
+        }
+    }
+
     // Remove hashtags at end of string
     NSRegularExpression *regex =
     [NSRegularExpression regularExpressionWithPattern:@"\\s*(?:#[^\\s]+\\s*)+$"

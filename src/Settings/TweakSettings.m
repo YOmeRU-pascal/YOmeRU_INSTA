@@ -33,6 +33,7 @@
                                                 [SCISetting switchCellWithTitle:@"Reklamları gizle" subtitle:@"Instagram uygulamasındaki tüm reklamları kaldırır" defaultsKey:@"hide_ads"],
                                                 [SCISetting switchCellWithTitle:@"Meta AI'ı gizle" subtitle:@"Uygulamadaki Meta AI düğmelerini ve özelliklerini gizler" defaultsKey:@"hide_meta_ai"],
                                                 [SCISetting switchCellWithTitle:@"Açıklamayı kopyala" subtitle:@"Açıklama metnine uzun basarak kopyalamanızı sağlar" defaultsKey:@"copy_description"],
+                                                [SCISetting switchCellWithTitle:@"Yorum kopyalama" subtitle:@"Yoruma uzun basınca açılan menüye \"Yorumu Kopyala\" düğmesi ekler" defaultsKey:@"copy_comment"],
                                                 [SCISetting switchCellWithTitle:@"Son aramaları kaydetme" subtitle:@"Arama çubukları son aramalarınızı artık kaydetmez" defaultsKey:@"no_recent_searches"],
                                                 [SCISetting switchCellWithTitle:@"Ayrıntılı renk seçiciyi kullan" subtitle:@"Metin rengini daha hassas ayarlamak için hikayelerdeki damlalık aracına uzun basın" defaultsKey:@"detailed_color_picker"],
                                                 [SCISetting switchCellWithTitle:@"Liquid Glass düğmelerini etkinleştir" subtitle:@"Uygulamadaki deneysel Liquid Glass düğmelerini açar" defaultsKey:@"liquid_glass_buttons" requiresRestart:YES],
@@ -112,7 +113,15 @@
                                                 [SCISetting switchCellWithTitle:@"Akış gönderilerini indir" subtitle:@"Ana sayfadaki gönderileri indirmek için parmaklarınızla uzun basın" defaultsKey:@"dw_feed_posts"],
                                                 [SCISetting switchCellWithTitle:@"Reels videolarını indir" subtitle:@"İndirmek için Reels videosuna parmaklarınızla uzun basın" defaultsKey:@"dw_reels"],
                                                 [SCISetting switchCellWithTitle:@"Hikayeleri indir" subtitle:@"İndirmek için hikayeyi izlerken parmaklarınızla uzun basın" defaultsKey:@"dw_story"],
+                                                [SCISetting switchCellWithTitle:@"Yorumlardaki GIF ve fotoğrafları indir" subtitle:@"Yoruma uzun basınca açılan menüye indirme düğmesi ekler" defaultsKey:@"dw_comment_media"],
                                                 [SCISetting switchCellWithTitle:@"Profil fotoğrafını kaydet" subtitle:@"Bir profildeki fotoğrafa dokunup büyütün, ardından indirmek için basılı tutun" defaultsKey:@"save_profile"]
+                                            ]
+                                        },
+                                        @{
+                                            @"header": @"Kayıt yeri ve kalite",
+                                            @"rows": @[
+                                                [SCISetting switchCellWithTitle:@"Doğrudan galeriye kaydet" subtitle:@"İndirilenleri paylaşım menüsünü açmadan Fotoğraflar uygulamasına kaydeder" defaultsKey:@"save_to_gallery"],
+                                                [SCISetting menuCellWithTitle:@"Varsayılan İndirme Kalitesi" subtitle:@"Gönderi, Reels ve hikaye videolarının kalitesini belirler" menu:[self menus][@"dw_video_quality"]]
                                             ]
                                         },
                                         @{
@@ -129,7 +138,8 @@
                                         navSections:@[@{
                                             @"header": @"Mesajlar",
                                             @"rows": @[
-                                                [SCISetting switchCellWithTitle:@"Silinen mesajları sakla" subtitle:@"Sohbetlerde silinen mesajları saklar" defaultsKey:@"keep_deleted_message"],
+                                                [SCISetting switchCellWithTitle:@"Silinen mesajları sakla" subtitle:@"Karşı tarafın geri çektiği mesajları sohbette tutar ve \"Silindi\" olarak işaretler" defaultsKey:@"keep_deleted_message"],
+                                                [SCISetting switchCellWithTitle:@"Derlemen (Blend) ziyaret bildirimini gizle" subtitle:@"Blend'i açtığınızda sohbete ziyaret bildirimi gönderilmesini engeller" defaultsKey:@"hide_blend_visit"],
                                                 [SCISetting switchCellWithTitle:@"Mesajları elle görüldü olarak işaretle" subtitle:@"DM sohbetlerine mesajları görüldü olarak işaretleyen bir düğme ekler" defaultsKey:@"remove_lastseen"],
                                                 [SCISetting switchCellWithTitle:@"Yazıyor bilgisini gizle" subtitle:@"DM'de yazarken karşı tarafın yazdığınızı görmesini engeller" defaultsKey:@"disable_typing_status"],
                                             ]
@@ -137,10 +147,10 @@
                                         @{
                                             @"header": @"Görsel mesajlar ve hikayeler",
                                             @"rows": @[
-                                                [SCISetting switchCellWithTitle:@"Görsel mesajları sınırsız oynat" subtitle:@"DM'deki normal ve tek seferlik görsel mesajları sınırsız kez oynatır (onay işaretli fotoğraf simgesiyle açıp kapatın)" defaultsKey:@"unlimited_replay"],
+                                                [SCISetting switchCellWithTitle:@"Görsel mesajları sınırsız oynat" subtitle:@"DM'deki normal ve tek seferlik görsel mesajları sınırsız kez oynatır; ayar açıkken görüntülendi bilgisi gönderilmez" defaultsKey:@"unlimited_replay"],
                                                 [SCISetting switchCellWithTitle:@"Tek seferlik görüntüleme sınırını kaldır" subtitle:@"Tek seferlik mesajları normal görsel mesajlar gibi tekrar oynatılabilir ve duraklatılabilir yapar" defaultsKey:@"disable_view_once_limitations"],
                                                 [SCISetting switchCellWithTitle:@"Ekran görüntüsü algılamayı kapat" subtitle:@"DM'deki görsel mesajlarda ekran görüntüsü engellerini kaldırır" defaultsKey:@"remove_screenshot_alert"],
-                                                [SCISetting switchCellWithTitle:@"Hikaye görüldü bilgisini gizle" subtitle:@"Hikayesini izlediğiniz kişilerin bunu görmesini engeller" defaultsKey:@"no_seen_receipt"],
+                                                [SCISetting switchCellWithTitle:@"Hikaye görüldü bilgisini gizle" subtitle:@"Hikayesini izlediğiniz kişilerin bunu görmesini engeller. Göz düğmesiyle yalnızca açık olan hikayeye görüldü atabilirsiniz" defaultsKey:@"no_seen_receipt"],
                                                 [SCISetting switchCellWithTitle:@"Instants oluşturmayı kapat" subtitle:@"Instants oluşturma ve gönderme özelliğini gizler" defaultsKey:@"disable_instants_creation" requiresRestart:YES]
                                             ]
                                         }]
@@ -289,7 +299,7 @@
 ///
 
 + (NSString *)title {
-    return @"YOmeRU_INSTA Ayarları";
+    return @"YOmeRU INSTA";
 }
 
 
@@ -427,6 +437,33 @@
                                                 }
                                 ]
                             ]
+            ]
+        ]],
+
+        @"dw_video_quality": [UIMenu menuWithChildren:@[
+            [UICommand commandWithTitle:@"Her seferinde sor"
+                                    image:nil
+                                    action:@selector(menuChanged:)
+                            propertyList:@{
+                                @"defaultsKey": @"dw_video_quality",
+                                @"value": @"ask"
+                            }
+            ],
+            [UICommand commandWithTitle:@"Otomatik: En Yüksek Kalite"
+                                    image:nil
+                                    action:@selector(menuChanged:)
+                            propertyList:@{
+                                @"defaultsKey": @"dw_video_quality",
+                                @"value": @"highest"
+                            }
+            ],
+            [UICommand commandWithTitle:@"Otomatik: Orta / Veri Tasarrufu"
+                                    image:nil
+                                    action:@selector(menuChanged:)
+                            propertyList:@{
+                                @"defaultsKey": @"dw_video_quality",
+                                @"value": @"medium"
+                            }
             ]
         ]],
 

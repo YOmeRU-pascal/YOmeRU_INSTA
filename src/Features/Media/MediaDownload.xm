@@ -2,18 +2,6 @@
 #import "../../Utils.h"
 #import "../../Downloader/Download.h"
 
-static SCIDownloadDelegate *imageDownloadDelegate;
-static SCIDownloadDelegate *videoDownloadDelegate;
-
-static void initDownloaders () {
-    // Init downloaders only once
-    static dispatch_once_t onceToken;
-    dispatch_once(&onceToken, ^{
-        imageDownloadDelegate = [[SCIDownloadDelegate alloc] initWithAction:quickLook showProgress:NO];
-        videoDownloadDelegate = [[SCIDownloadDelegate alloc] initWithAction:share showProgress:YES];
-    });
-}
-
 /* * Feed * */
 
 // Download feed images
@@ -61,11 +49,7 @@ static void initDownloaders () {
         return;
     }
 
-    // Download image & show in share menu
-    initDownloaders();
-    [imageDownloadDelegate downloadFileWithURL:photoUrl
-                                 fileExtension:[[photoUrl lastPathComponent]pathExtension]
-                                      hudLabel:nil];
+    [SCIDownloadDelegate downloadPhotoWithURL:photoUrl];
 }
 %end
 
@@ -92,18 +76,15 @@ static void initDownloaders () {
 %new - (void)handleLongPress:(UILongPressGestureRecognizer *)sender {
     if (sender.state != UIGestureRecognizerStateBegan) return;
 
-    NSURL *videoUrl = [SCIUtils getVideoUrlForMedia:[self mediaCellFeedItem]];
-    if (!videoUrl) {
+    id media = [self mediaCellFeedItem];
+    id video = SCISafeGet(media, @"video");
+    if (!video) {
         [SCIUtils showErrorHUDWithDescription:@"Gönderideki videonun adresi alınamadı"];
 
         return;
     }
 
-    // Download video & show in share menu
-    initDownloaders();
-    [videoDownloadDelegate downloadFileWithURL:videoUrl
-                                 fileExtension:[[videoUrl lastPathComponent] pathExtension]
-                                      hudLabel:nil];
+    [SCIDownloadDelegate downloadVideo:video media:media];
 }
 %end
 
@@ -140,11 +121,7 @@ static void initDownloaders () {
         return;
     }
 
-    // Download image & show in share menu
-    initDownloaders();
-    [imageDownloadDelegate downloadFileWithURL:photoUrl
-                                 fileExtension:[[photoUrl lastPathComponent]pathExtension]
-                                      hudLabel:nil];
+    [SCIDownloadDelegate downloadPhotoWithURL:photoUrl];
 }
 %end
 
@@ -175,18 +152,14 @@ static void initDownloaders () {
     IGSundialFeedViewController *feedVC = (IGSundialFeedViewController *)[SCIUtils nearestViewControllerForView:self];
     id media = [feedVC respondsToSelector:@selector(currentPlaybackMediaAccess)] ? [feedVC currentPlaybackMediaAccess] : nil;
 
-    NSURL *videoUrl = [media isKindOfClass:%c(IGMedia)] ? [SCIUtils getVideoUrlForMedia:media] : nil;
-    if (!videoUrl) {
+    id video = SCISafeGet(media, @"video");
+    if (!video) {
         [SCIUtils showErrorHUDWithDescription:@"Reels videosunun adresi alınamadı"];
 
         return;
     }
 
-    // Download video & show in share menu
-    initDownloaders();
-    [videoDownloadDelegate downloadFileWithURL:videoUrl
-                                 fileExtension:[[videoUrl lastPathComponent] pathExtension]
-                                      hudLabel:nil];
+    [SCIDownloadDelegate downloadVideo:video media:media];
 }
 %end
 
@@ -223,11 +196,7 @@ static void initDownloaders () {
         return;
     }
 
-    // Download image & show in share menu
-    initDownloaders();
-    [imageDownloadDelegate downloadFileWithURL:photoUrl
-                                 fileExtension:[[photoUrl lastPathComponent]pathExtension]
-                                      hudLabel:nil];
+    [SCIDownloadDelegate downloadPhotoWithURL:photoUrl];
 }
 %end
 
@@ -254,19 +223,15 @@ static void initDownloaders () {
 %new - (void)handleLongPress:(UILongPressGestureRecognizer *)sender {
     if (sender.state != UIGestureRecognizerStateBegan) return;
 
-    NSURL *videoUrl = [SCIUtils getVideoUrlForMedia:self.item];
-    
-    if (!videoUrl) {
+    id media = self.item;
+    id video = SCISafeGet(media, @"video");
+    if (!video) {
         [SCIUtils showErrorHUDWithDescription:@"Hikayedeki videonun adresi alınamadı"];
 
         return;
     }
 
-    // Download video & show in share menu
-    initDownloaders();
-    [videoDownloadDelegate downloadFileWithURL:videoUrl
-                                 fileExtension:[[videoUrl lastPathComponent] pathExtension]
-                                      hudLabel:nil];
+    [SCIDownloadDelegate downloadVideo:video media:media];
 }
 %end
 
@@ -293,11 +258,13 @@ static void initDownloaders () {
 %new - (void)handleLongPress:(UILongPressGestureRecognizer *)sender {
     if (sender.state != UIGestureRecognizerStateBegan) return;
 
-    NSURL *videoUrl;
+    id video;
+    id media;
 
     IGStoryFullscreenSectionController *captionDelegate = self.captionDelegate;
     if (captionDelegate) {
-        videoUrl = [SCIUtils getVideoUrlForMedia:captionDelegate.currentStoryItem];
+        media = captionDelegate.currentStoryItem;
+        video = SCISafeGet(media, @"video");
     }
     else {
         // Direct messages video player
@@ -310,23 +277,16 @@ static void initDownloaders () {
         IGDirectVisualMessage *_currentMessage = [SCIUtils getIvarForObj:_dataSource name:"currentMessage"];
         if (!_currentMessage) return;
         
-        IGVideo *rawVideo = _currentMessage.rawVideo;
-        if (!rawVideo) return;
-        
-        videoUrl = [SCIUtils getVideoUrl:rawVideo];
+        video = _currentMessage.rawVideo;
     }
     
-    if (!videoUrl) {
+    if (!video) {
         [SCIUtils showErrorHUDWithDescription:@"Hikayedeki videonun adresi alınamadı"];
 
         return;
     }
 
-    // Download video & show in share menu
-    initDownloaders();
-    [videoDownloadDelegate downloadFileWithURL:videoUrl
-                                 fileExtension:[[videoUrl lastPathComponent] pathExtension]
-                                      hudLabel:nil];
+    [SCIDownloadDelegate downloadVideo:video media:media];
 }
 %end
 
@@ -362,10 +322,7 @@ static void initDownloaders () {
     if (!imageUrl) return;
 
     // Download image & preview in quick look
-    initDownloaders();
-    [imageDownloadDelegate downloadFileWithURL:imageUrl
-                                 fileExtension:[[imageUrl lastPathComponent] pathExtension]
-                                      hudLabel:@"Yükleniyor"];
+    [SCIDownloadDelegate previewPhotoWithURL:imageUrl];
 }
 %end
 

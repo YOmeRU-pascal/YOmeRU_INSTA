@@ -48,9 +48,6 @@
 + (NSURL *)getPhotoUrl:(IGPhoto *)photo;
 + (NSURL *)getPhotoUrlForMedia:(IGMedia *)media;
 
-+ (NSURL *)getVideoUrl:(IGVideo *)video;
-+ (NSURL *)getVideoUrlForMedia:(IGMedia *)media;
-
 // View Controllers
 + (UIViewController *)viewControllerForView:(UIView *)view;
 + (UIViewController *)viewControllerForAncestralView:(UIView *)view;

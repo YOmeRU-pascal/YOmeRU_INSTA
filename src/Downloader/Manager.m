@@ -21,6 +21,7 @@
     self.fileExtension = [fileExtension length] >= 3 ? fileExtension : @"jpg";
 
     [self.task resume];
+    [self.session finishTasksAndInvalidate]; // Otherwise the session (and this object) is never released
     [self.delegate downloadDidStart];
 }
 
@@ -33,12 +34,21 @@
 - (void)URLSession:(NSURLSession *)session downloadTask:(NSURLSessionDownloadTask *)downloadTask didWriteData:(int64_t)bytesWritten totalBytesWritten:(int64_t)totalBytesWritten totalBytesExpectedToWrite:(int64_t)totalBytesExpectedToWrite {
     NSLog(@"Task wrote %lld bytes of %lld bytes", bytesWritten, totalBytesExpectedToWrite);
     
+    if (totalBytesExpectedToWrite <= 0) return;
+
     float progress = (float)totalBytesWritten / (float)totalBytesExpectedToWrite;
 
     [self.delegate downloadDidProgress:progress];
 }
 
-- (void)URLSession:(NSURLSession *)session downloadTask:(NSURLSessionDownloadTask *)downloadTask didFinishDownloadingToURL:(NSURL *)location {    
+- (void)URLSession:(NSURLSession *)session downloadTask:(NSURLSessionDownloadTask *)downloadTask didFinishDownloadingToURL:(NSURL *)location {
+    // An expired address returns an error page instead of media
+    NSInteger status = [downloadTask.response isKindOfClass:[NSHTTPURLResponse class]] ? [(NSHTTPURLResponse *)downloadTask.response statusCode] : 200;
+    if (status < 200 || status > 299) {
+        [self.delegate downloadDidFinishWithError:[NSError errorWithDomain:NSURLErrorDomain code:NSURLErrorBadServerResponse userInfo:nil]];
+        return;
+    }
+
     // Move downloaded file to cache directory
     NSURL *finalLocation = [self moveFileToCacheDir:location];
 

@@ -51,8 +51,45 @@ static char rowStaticRef[] = "row";
     return [self initWithTitle:[SCITweakSettings title] sections:[SCITweakSettings sections] reduceMargin:YES];
 }
 
+// Handwritten title with a gradient, for the first screen
++ (UIImage *)titleImage {
+    UIFont *font = [UIFont fontWithName:@"BradleyHandITCTT-Bold" size:27] ?: [UIFont fontWithName:@"Noteworthy-Bold" size:24] ?: [UIFont italicSystemFontOfSize:24];
+    NSDictionary *attributes = @{ NSFontAttributeName: font, NSObliquenessAttributeName: @0.15 };
+    NSString *text = [SCITweakSettings title];
+
+    // Slanted letters go past the measured size
+    CGSize textSize = [text sizeWithAttributes:attributes];
+    CGSize size = CGSizeMake(ceil(textSize.width) + 16, ceil(textSize.height) + 4);
+
+    return [[[[UIGraphicsImageRenderer alloc] initWithSize:size] imageWithActions:^(UIGraphicsImageRendererContext *context) {
+        [text drawAtPoint:CGPointMake(6, 2) withAttributes:attributes];
+
+        // Only recolors what is already drawn
+        CGContextSetBlendMode(context.CGContext, kCGBlendModeSourceIn);
+        NSArray *colors = @[
+            (id)[UIColor colorWithRed:0x8B / 255.0 green:0x5C / 255.0 blue:0xF6 / 255.0 alpha:1].CGColor,
+            (id)[UIColor colorWithRed:0xEC / 255.0 green:0x48 / 255.0 blue:0x99 / 255.0 alpha:1].CGColor,
+            (id)[UIColor colorWithRed:0xF5 / 255.0 green:0x9E / 255.0 blue:0x0B / 255.0 alpha:1].CGColor
+        ];
+        CGColorSpaceRef space = CGColorSpaceCreateDeviceRGB();
+        CGGradientRef gradient = CGGradientCreateWithColors(space, (__bridge CFArrayRef)colors, NULL);
+        CGContextDrawLinearGradient(context.CGContext, gradient, CGPointZero, CGPointMake(size.width, 0), 0);
+        CGGradientRelease(gradient);
+        CGColorSpaceRelease(space);
+    }] imageWithRenderingMode:UIImageRenderingModeAlwaysOriginal];
+}
+
 - (void)viewDidLoad {
     [super viewDidLoad];
+
+    if ([self.title isEqualToString:[SCITweakSettings title]]) {
+        UIImageView *titleView = [[UIImageView alloc] initWithImage:[SCISettingsViewController titleImage]];
+        titleView.contentMode = UIViewContentModeScaleAspectFit;
+        titleView.isAccessibilityElement = YES;
+        titleView.accessibilityLabel = self.title;
+        titleView.accessibilityTraits = UIAccessibilityTraitHeader;
+        self.navigationItem.titleView = titleView;
+    }
 
     self.navigationController.navigationBar.prefersLargeTitles = NO;
     self.view.backgroundColor = UIColor.systemBackgroundColor;

@@ -13,10 +13,7 @@
 ///////////////////////////////////////////////////////////
 
 // * Tweak version *
-NSString *SCIVersionString = @"v1.1.1";
-
-// Variables that work across features
-BOOL dmVisualMsgsViewedButtonEnabled = false;
+NSString *SCIVersionString = @"v1.2.0";
 
 // Tweak first-time setup
 %hook IGInstagramAppDelegate
@@ -28,11 +25,16 @@ BOOL dmVisualMsgsViewedButtonEnabled = false;
         @"detailed_color_picker": @(YES),
         @"remove_screenshot_alert": @(YES),
         @"call_confirm": @(YES),
+        @"copy_comment": @(YES),
         @"keep_deleted_message": @(YES),
+        @"hide_blend_visit": @(YES),
         @"dw_feed_posts": @(YES),
         @"dw_reels": @(YES),
         @"dw_story": @(YES),
+        @"dw_comment_media": @(YES),
         @"save_profile": @(YES),
+        @"save_to_gallery": @(YES),
+        @"dw_video_quality": @"ask",
         @"dw_finger_count": @(3),
         @"dw_finger_duration": @(0.5),
         @"reels_tap_control": @"default",

@@ -58,6 +58,7 @@ src/**/wip.xm
 
 # Large local files used for analysis
 *.ipa
+*.apk
 ig_headers/
 
 # Temporary scripts

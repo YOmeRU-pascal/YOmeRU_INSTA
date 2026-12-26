@@ -5,7 +5,7 @@
 **iOS'ta Instagram için zengin özellikler sunan, Türkçe bir eklenti**<br>
 *A feature-rich Instagram tweak for iOS, in Turkish*
 
-![Version](https://img.shields.io/badge/version-1.1.1-0098fe)
+![Version](https://img.shields.io/badge/version-1.2.0-0098fe)
 ![Instagram](https://img.shields.io/badge/Instagram-460.0.0-e4405f)
 ![iOS](https://img.shields.io/badge/iOS-16.5%2B-black)
 ![Rootless](https://img.shields.io/badge/jailbreak-rootless-6e56cf)
@@ -51,11 +51,11 @@ Profil sayfanızda sağ üstteki **üç çizgiye (☰) basılı tutun**.
 
 | Bölüm | Öne çıkanlar |
 |:--|:--|
-| **Genel** | Reklamları ve Meta AI'ı gizleme, açıklama kopyalama, son aramaları kaydetmeme, ayrıntılı renk seçici, özel not temaları |
+| **Genel** | Reklamları ve Meta AI'ı gizleme, açıklama ve yorum kopyalama, son aramaları kaydetmeme, ayrıntılı renk seçici, özel not temaları |
 | **Akış** | Hikaye çubuğunu, önerilen gönderileri, hesapları ve Reels videolarını gizleme, otomatik oynatmayı kapatma |
 | **Reels** | Dokunma kontrolü, ilerleme çubuğu, kaydırma sınırı, üst çubuğu gizleme |
-| **Kaydetme** | Gönderi, Reels, hikaye ve profil fotoğrafı indirme |
-| **Hikayeler ve mesajlar** | Elle görüldü işaretleme, yazıyor bilgisini gizleme, görsel mesajları sınırsız oynatma, hikaye görüldü bilgisini gizleme |
+| **Kaydetme** | Gönderi, Reels, hikaye, profil fotoğrafı ile yorumlardaki GIF ve fotoğrafları indirme, doğrudan galeriye kaydetme, çözünürlük ve bit hızıyla video kalitesi seçimi |
+| **Hikayeler ve mesajlar** | Karşı tarafın geri çektiği mesajları küçük bir simgeyle işaretleyerek saklama, Blend ziyaret bildirimini gizleme, elle görüldü işaretleme, yazıyor bilgisini gizleme, görsel mesajları sınırsız oynatma, hikaye görüldü bilgisini gizleme ve istenen hikayeye elle "Görüldü At" |
 | **Gezinme** | Simge sırası, sekmeler arasında kaydırma, sekmeleri gizleme |
 | **İşlem onayları** | Beğeni, takip, arama, yorum, sesli mesaj ve daha fazlası için onay penceresi |
 
@@ -63,7 +63,9 @@ Profil sayfanızda sağ üstteki **üç çizgiye (☰) basılı tutun**.
 
 Aşağıdakiler menüde görünse de Instagram v460'ta çalışmaz veya kısmen çalışır:
 
-- Silinen mesajları saklama
+- Silinen mesajları saklama: uygulama kapalıyken geri çekilen mesajlar kurtarılamaz, sohbet sunucudan baştan yüklenirse saklananlar kaybolabilir. Uçtan uca şifreli sohbetler desteklenmez
+- Video kalitesi: bütün kaliteler listelenir, ancak VP9 ve AV1 olanlar iOS tarafından işlenemeyebilir. Bu durumda standart kalite indirilir
+- Hikayelere "Görüldü At": isteği Instagram'ın kendi yükleme kuyruğu gönderir, sunucunun kabul ettiği ayrıca doğrulanmaz
 - Reels yenileme onayı ve kaydırma sınırının yenilemeyi engelleyen kısmı
 - Liquid Glass ayarları ve Instants ayarının bir kısmı
 - Meta AI'ın bazı düğmelerini gizleme
@@ -116,11 +118,11 @@ On your profile page, **hold down the three lines (☰)** at the top right.
 
 | Section | Highlights |
 |:--|:--|
-| **General** | Hide ads and Meta AI, copy descriptions, don't save recent searches, detailed color picker, custom note themes |
+| **General** | Hide ads and Meta AI, copy descriptions and comments, don't save recent searches, detailed color picker, custom note themes |
 | **Feed** | Hide the stories tray and suggested posts, accounts and reels, disable autoplay |
 | **Reels** | Tap controls, progress bar, scrolling limit, hide the header |
-| **Saving** | Download posts, reels, stories and profile pictures |
-| **Stories and messages** | Mark messages as seen manually, hide typing status, unlimited replay of visual messages, hide story seen receipts |
+| **Saving** | Download posts, reels, stories, profile pictures, and GIFs and photos in comments, save straight to Photos, choose the video quality by resolution and bitrate |
+| **Stories and messages** | Keep messages unsent by others, marked with a small icon, hide Blend visits, mark messages as seen manually, hide typing status, unlimited replay of visual messages, hide story seen receipts and send one manually for a single story |
 | **Navigation** | Icon order, swipe between tabs, hide tabs |
 | **Confirm actions** | Confirmation alerts for likes, follows, calls, comments, voice messages and more |
 
@@ -128,7 +130,9 @@ On your profile page, **hold down the three lines (☰)** at the top right.
 
 These appear in the menu, but don't work or only partly work on Instagram v460:
 
-- Keeping deleted messages
+- Keeping deleted messages: messages unsent while the app is closed can't be recovered, and kept ones may disappear if the chat is fully reloaded from the server. End-to-end encrypted chats aren't supported
+- Video quality: every quality is listed, but iOS may be unable to process the VP9 and AV1 ones. The standard quality is downloaded in that case
+- Manual story seen receipt: it is sent by Instagram's own upload queue, and the server's answer isn't checked
 - Reels refresh confirmation, and the part of the scrolling limit that blocks refreshing
 - Liquid Glass options, and part of the Instants option
 - Hiding some Meta AI buttons

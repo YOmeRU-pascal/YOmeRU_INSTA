@@ -460,6 +460,18 @@
 @interface IGCommentThreadViewController : UIViewController
 @end
 
+@interface IGCommentModel : NSObject
+@end
+
+@interface IGListAdapter : NSObject
+- (id)sectionControllerForSection:(NSInteger)section;
+@end
+
+// Private properties
+@interface UIContextMenuConfiguration ()
+@property (nonatomic, copy) UIContextMenuActionProvider actionProvider;
+@end
+
 @interface IGSeeAllItemConfiguration : NSObject
 @property (readonly, nonatomic) long long destination;
 @end

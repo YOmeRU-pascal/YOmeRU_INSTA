@@ -141,31 +141,6 @@
 
     return [SCIUtils getPhotoUrl:photo];
 }
-+ (NSURL *)getVideoUrl:(IGVideo *)video {
-    if (!video) return nil;
-
-    // The past (pre v398)
-    if ([video respondsToSelector:@selector(sortedVideoURLsBySize)]) {
-        NSArray<NSDictionary *> *sorted = [video sortedVideoURLsBySize];
-        NSString *urlString = sorted.firstObject[@"url"];
-        return urlString.length ? [NSURL URLWithString:urlString] : nil;
-    }
-
-    // The present (post v398)
-    if ([video respondsToSelector:@selector(allVideoURLs)]) {
-        return [[video allVideoURLs] anyObject];
-    }
-
-    return nil;
-}
-+ (NSURL *)getVideoUrlForMedia:(IGMedia *)media {
-    if (!media) return nil;
-
-    IGVideo *video = media.video;
-    if (!video) return nil;
-
-    return [SCIUtils getVideoUrl:video];
-}
 
 // View Controllers
 + (UIViewController *)viewControllerForView:(UIView *)view {

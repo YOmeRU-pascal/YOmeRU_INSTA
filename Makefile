@@ -1,6 +1,7 @@
 TARGET := iphone:clang:16.5
 INSTALL_TARGET_PROCESSES = Instagram
 ARCHS = arm64
+PACKAGE_VERSION = 1.2.0
 
 include $(THEOS)/makefiles/common.mk
 
