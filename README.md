@@ -5,7 +5,7 @@
 **iOS'ta Instagram için zengin özellikler sunan, Türkçe bir eklenti**<br>
 *A feature-rich Instagram tweak for iOS, in Turkish*
 
-![Version](https://img.shields.io/badge/version-1.2.0-0098fe)
+![Version](https://img.shields.io/badge/version-1.3.0-0098fe)
 ![Instagram](https://img.shields.io/badge/Instagram-460.0.0-e4405f)
 ![iOS](https://img.shields.io/badge/iOS-16.5%2B-black)
 ![Rootless](https://img.shields.io/badge/jailbreak-rootless-6e56cf)
@@ -27,6 +27,17 @@
 
 - Instagram **v460.0.0** için güncellendi: adı veya yeri değişen sınıf ve metotlar yenilendi.
 - Ayar menüsü, açıklamalar ve uyarılar Türkçeye çevrildi.
+
+### v1.3.0 ile gelen özellikler
+
+- **Video kalitesi seçimi:** Reels, gönderi ve hikaye videolarını indirirken bütün kaliteler çözünürlük, bit hızı ve biçimle listelenir. İsterseniz otomatik kalite de seçebilirsiniz.
+- **Doğrudan galeriye kaydetme:** İndirilen fotoğraf ve videolar Fotoğraflar uygulamasına kaydedilir.
+- **Hikayelere "Görüldü At":** Hikaye görüldü bilgisi gizliyken göz düğmesi yalnızca açık olan hikayeye görüldü gönderir.
+- **Silinen mesajları saklama:** Karşı tarafın geri çektiği mesajlar sohbette kalır ve küçük bir simgeyle işaretlenir.
+- **Sade DM üst çubuğu:** Blend ve arama düğmelerinin yanında tek, küçük bir "görüldü" düğmesi bulunur.
+- **Yorum araçları:** Yorumları kopyalayabilir, yorumlardaki GIF ve fotoğrafları indirebilirsiniz.
+- **Blend ziyaretini gizleme:** Blend'i açtığınızda sohbete bildirim gönderilmez.
+- **Yeni ayar başlığı:** Ayarlar ekranında el yazısı görünümlü, renk geçişli başlık.
 
 ## Gereksinimler
 
@@ -94,6 +105,17 @@ Paket `packages/` klasöründe oluşur. WSL2'de proje `/mnt/c` altındaysa komut
 
 - Updated for Instagram **v460.0.0**: renamed or moved classes and methods were replaced.
 - The settings menu, descriptions and alerts were translated into Turkish.
+
+### Features added by v1.3.0
+
+- **Video quality menu:** every quality of reels, posts and stories is listed with its resolution, bitrate and format. You can also pick an automatic quality.
+- **Save straight to Photos:** downloaded photos and videos go to the Photos app.
+- **Manual story seen receipt:** while story receipts are hidden, the eye button sends one for the story on screen only.
+- **Kept deleted messages:** messages unsent by others stay in the chat, marked with a small icon.
+- **Clean DM bar:** a single small "seen" button next to the Blend and call buttons.
+- **Comment tools:** copy comments, and download the GIFs and photos in them.
+- **Hidden Blend visits:** opening a Blend doesn't notify the chat.
+- **New settings title:** a handwritten title with a color gradient.
 
 ## Requirements
 

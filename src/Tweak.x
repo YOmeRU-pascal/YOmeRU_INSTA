@@ -13,7 +13,7 @@
 ///////////////////////////////////////////////////////////
 
 // * Tweak version *
-NSString *SCIVersionString = @"v1.2.0";
+NSString *SCIVersionString = @"v1.3.0";
 
 // Tweak first-time setup
 %hook IGInstagramAppDelegate
