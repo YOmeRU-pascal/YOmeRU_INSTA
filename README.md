@@ -47,17 +47,47 @@
 ## Gereksinimler
 
 - iOS 16.5 veya üzeri
-- Rootless jailbreak
-- Instagram v460.0.0 (diğer sürümlerde bazı özellikler çalışmayabilir)
+- Instagram **v460.0.0** (diğer sürümlerde bazı özellikler çalışmayabilir)
+- Aşağıdaki iki yoldan biri:
+  - **Jailbreak yok:** Windows veya macOS bilgisayar, [Sideloadly](https://sideloadly.io) ve telefonda [LiveContainer](https://livecontainer.github.io/docs/installation)
+  - **Jailbreak var:** Rootless jailbreak ile Sileo veya Zebra
 
 ## Kurulum
 
-1. [Releases](https://github.com/YOmeRU-pascal/YOmeRU_INSTA/releases) sayfasından `.deb` dosyasını indirin. Dosya yoksa [kaynaktan derleyin](#kaynaktan-derleme).
-2. Dosyayı Sileo veya Zebra gibi bir paket yöneticisiyle açıp kurun.
-3. Instagram'ı tamamen kapatıp yeniden açın.
+Önce [son sürüm sayfasındaki](https://github.com/YOmeRU-pascal/YOmeRU_INSTA/releases/latest) **Assets** bölümünden `com.socuul.scinsta_…_iphoneos-arm64.deb` dosyasını indirin.
+
+### Jailbreak olmadan (LiveContainer)
+
+`.deb` dosyası telefona tek başına kurulmaz. Önce bilgisayarda Instagram'ın IPA dosyasına eklenir. LiveContainer henüz kurulu değilse önce [kurulum rehberini](https://livecontainer.github.io/docs/installation) imzalama adımı dahil tamamlayın.
+
+1. Instagram **460.0.0** sürümünün şifresi çözülmüş (decrypted) IPA dosyasını hazırlayın. Telif nedeniyle bu depoda Instagram dosyası paylaşılmaz.
+2. Bilgisayarda Sideloadly'yi açın ve IPA dosyasını pencereye sürükleyin.
+3. **Advanced Options** bölümünü açın.
+4. Eklenti ekleme bölümünde **+dylib/deb** düğmesiyle indirdiğiniz `.deb` dosyasını seçin. **Cydia Substrate** seçeneği açık kalsın.
+5. **Signing Mode** bölümünden **Export IPA** seçeneğini seçip işlemi başlatın ve oluşan IPA dosyasını kaydedin. Bu adım telefona bir şey kurmaz.
+6. Bu IPA dosyasını telefonunuza aktarın (iCloud Drive, Telegram veya kablo ile).
+7. LiveContainer'da sağ üstteki **+** simgesine dokunun, IPA dosyasını seçin ve kurulum bitince Instagram'ı açın.
+
+Sideloadly'deki adlar sürüme göre biraz değişebilir.
+
+**Güncelleme:** Yeni `.deb` ile adımları tekrarlayın. LiveContainer'da eski Instagram'ı **silmeden** yeni IPA'yı ekleyin ve sorulursa mevcut uygulamanın yerine geçmesini seçin. Silerseniz oturumunuz ve ayarlarınız da silinebilir.
+
+### Rootless jailbreak ile
+
+1. İndirdiğiniz `.deb` dosyasını Sileo veya Zebra ile açıp kurun.
+2. Instagram'ı tamamen kapatıp yeniden açın.
 
 > [!IMPORTANT]
 > Paket kimliği SCInsta ile aynıdır (`com.socuul.scinsta`). SCInsta kuruluysa bu paket onun yerine geçer.
+
+### Kurulum sorunları
+
+| Sorun | Çözüm |
+|:--|:--|
+| Ayarlar menüsü açılmıyor | Eklenti büyük olasılıkla IPA'ya eklenmemiştir. 4. adımı kontrol edip IPA'yı yeniden dışa aktarın |
+| Instagram açılışta kapanıyor | IPA'nın 460.0.0 ve şifresi çözülmüş olduğunu, **Cydia Substrate** seçeneğinin açık olduğunu kontrol edin |
+| Fotoğraf veya video galeriye kaydedilmiyor | iOS Ayarlar'da Instagram'a, LiveContainer kullanıyorsanız LiveContainer'a Fotoğraflar izni verin |
+| Başka bir çökme | [Issues](https://github.com/YOmeRU-pascal/YOmeRU_INSTA/issues) sayfasında ne yaptığınızı ve çökme kaydını yazın. Kayıtta kişisel bilgi varsa silin |
 
 ## Ayarları açma
 
@@ -130,17 +160,47 @@ Paket `packages/` klasöründe oluşur. WSL2'de proje `/mnt/c` altındaysa komut
 ## Requirements
 
 - iOS 16.5 or later
-- A rootless jailbreak
-- Instagram v460.0.0 (some features may not work on other versions)
+- Instagram **v460.0.0** (some features may not work on other versions)
+- One of these two setups:
+  - **No jailbreak:** a Windows or macOS computer with [Sideloadly](https://sideloadly.io), and [LiveContainer](https://livecontainer.github.io/docs/installation) on your phone
+  - **Jailbreak:** a rootless jailbreak with Sileo or Zebra
 
 ## Installation
 
-1. Download the `.deb` file from the [Releases](https://github.com/YOmeRU-pascal/YOmeRU_INSTA/releases) page. If there isn't one yet, [build it from source](#building-from-source).
-2. Open it with a package manager such as Sileo or Zebra and install it.
-3. Fully close Instagram, then open it again.
+First, download the `com.socuul.scinsta_…_iphoneos-arm64.deb` file from the **Assets** section of the [latest release](https://github.com/YOmeRU-pascal/YOmeRU_INSTA/releases/latest).
+
+### Without a jailbreak (LiveContainer)
+
+The `.deb` file can't be installed on the phone by itself. You first add it to Instagram's IPA file on a computer. If LiveContainer isn't set up yet, complete its [install guide](https://livecontainer.github.io/docs/installation) first, including the signing step.
+
+1. Get a decrypted IPA file of Instagram **460.0.0** ready. For copyright reasons, this repository doesn't share Instagram itself.
+2. Open Sideloadly on your computer and drag the IPA file into its window.
+3. Open **Advanced Options**.
+4. In the tweak injection section, use the **+dylib/deb** button to select the `.deb` file you downloaded. Leave **Cydia Substrate** enabled.
+5. Choose the **Export IPA** option under **Signing Mode**, start the process and save the new IPA. This step doesn't install anything on the phone.
+6. Move the new IPA to your phone (iCloud Drive, Telegram or a cable).
+7. In LiveContainer, tap the **+** icon at the top right, select the IPA, and open Instagram when the installation is done.
+
+The names in Sideloadly can differ slightly between versions.
+
+**Updating:** Repeat the steps with the new `.deb`. In LiveContainer, add the new IPA **without deleting** the old Instagram, and choose to replace the existing app if asked. Deleting it can also delete your login and settings.
+
+### With a rootless jailbreak
+
+1. Open the `.deb` file with Sileo or Zebra and install it.
+2. Fully close Instagram, then open it again.
 
 > [!IMPORTANT]
 > The package identifier is the same as SCInsta's (`com.socuul.scinsta`). If SCInsta is installed, this package replaces it.
+
+### Installation problems
+
+| Problem | What to do |
+|:--|:--|
+| The settings menu doesn't open | The tweak probably wasn't added to the IPA. Check step 4 and export the IPA again |
+| Instagram closes when it starts | Check that the IPA is version 460.0.0 and decrypted, and that **Cydia Substrate** was enabled |
+| Downloads aren't saved to Photos | In iOS Settings, allow Photos access for Instagram, or for LiveContainer if you use it |
+| Any other crash | Describe what you did in [Issues](https://github.com/YOmeRU-pascal/YOmeRU_INSTA/issues) and add the crash log. Remove any personal information from it |
 
 ## Opening the settings
 
