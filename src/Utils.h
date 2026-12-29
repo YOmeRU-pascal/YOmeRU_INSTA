@@ -45,8 +45,8 @@
 + (JGProgressHUD *)showErrorHUDWithDescription:(NSString *)errorDesc dismissAfterDelay:(CGFloat)dismissDelay;
 
 // Media
-+ (NSURL *)getPhotoUrl:(IGPhoto *)photo;
-+ (NSURL *)getPhotoUrlForMedia:(IGMedia *)media;
++ (NSURL *)getPhotoUrl:(id)photo;
++ (NSURL *)getPhotoUrlForMedia:(id)media;
 
 // View Controllers
 + (UIViewController *)viewControllerForView:(UIView *)view;

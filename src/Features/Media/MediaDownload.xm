@@ -31,10 +31,7 @@
     IGPhoto *photo;
 
     if ([self.delegate isKindOfClass:%c(IGFeedItemPhotoCell)]) {
-        IGFeedItemPhotoCellConfiguration *_configuration = MSHookIvar<IGFeedItemPhotoCellConfiguration *>(self.delegate, "_configuration");
-        if (!_configuration) return;
-
-        photo = MSHookIvar<IGPhoto *>(_configuration, "_photo");
+        photo = [SCIUtils getIvarForObj:[SCIUtils getIvarForObj:self.delegate name:"_configuration"] name:"_photo"];
     }
     else if ([self.delegate isKindOfClass:%c(_TtC18IGFeedItemPageCell23IGFeedItemPagePhotoCell)]) {
         IGPostItem *pagePhotoPost = [SCIUtils getIvarForObj:self.delegate name:"pagePhotoPost"];
@@ -114,7 +111,11 @@
 %new - (void)handleLongPress:(UILongPressGestureRecognizer *)sender {
     if (sender.state != UIGestureRecognizerStateBegan) return;
 
-    NSURL *photoUrl = [SCIUtils getPhotoUrl:[self currentPhoto]];
+    // currentPhoto returns the image view since Instagram v460, the photo itself is only in the ivar
+    IGSundialFeedViewController *feedVC = (IGSundialFeedViewController *)[SCIUtils nearestViewControllerForView:self];
+    NSURL *photoUrl = [SCIUtils getPhotoUrl:[SCIUtils getIvarForObj:self name:"photo"]]
+        ?: [SCIUtils getPhotoUrlForMedia:SCISafeGet(feedVC, @"currentPlaybackMediaAccess")]
+        ?: [SCIUtils getPhotoUrl:SCISafeGet(self, @"currentPhoto")];
     if (!photoUrl) {
         [SCIUtils showErrorHUDWithDescription:@"Reels fotoğrafının adresi alınamadı"];
 
@@ -189,7 +190,7 @@
 %new - (void)handleLongPress:(UILongPressGestureRecognizer *)sender {
     if (sender.state != UIGestureRecognizerStateBegan) return;
 
-    NSURL *photoUrl = [SCIUtils getPhotoUrlForMedia:[self item]];
+    NSURL *photoUrl = [SCIUtils getPhotoUrlForMedia:SCISafeGet(self, @"item")];
     if (!photoUrl) {
         [SCIUtils showErrorHUDWithDescription:@"Hikayedeki fotoğrafın adresi alınamadı"];
         
@@ -261,25 +262,19 @@
     id video;
     id media;
 
-    IGStoryFullscreenSectionController *captionDelegate = self.captionDelegate;
-    if (captionDelegate) {
-        media = captionDelegate.currentStoryItem;
+    // Direct messages video player
+    id parentVC = [SCIUtils nearestViewControllerForView:self];
+    if ([parentVC isKindOfClass:%c(IGDirectVisualMessageViewerController)]) {
+        id dataSource = [SCIUtils getIvarForObj:parentVC name:"_dataSource"];
+        video = SCISafeGet([SCIUtils getIvarForObj:dataSource name:"currentMessage"], @"rawVideo");
+    }
+
+    // The caption delegate no longer knows the story item since Instagram v460, the view does
+    if (!video) {
+        media = SCISafeGet(self, @"item");
         video = SCISafeGet(media, @"video");
     }
-    else {
-        // Direct messages video player
-        id parentVC = [SCIUtils nearestViewControllerForView:self];
-        if (!parentVC || ![parentVC isKindOfClass:%c(IGDirectVisualMessageViewerController)]) return;
 
-        IGDirectVisualMessageViewerViewModeAwareDataSource *_dataSource = MSHookIvar<IGDirectVisualMessageViewerViewModeAwareDataSource *>(parentVC, "_dataSource");
-        if (!_dataSource) return;
-        
-        IGDirectVisualMessage *_currentMessage = [SCIUtils getIvarForObj:_dataSource name:"currentMessage"];
-        if (!_currentMessage) return;
-        
-        video = _currentMessage.rawVideo;
-    }
-    
     if (!video) {
         [SCIUtils showErrorHUDWithDescription:@"Hikayedeki videonun adresi alınamadı"];
 
@@ -312,13 +307,7 @@
 %new - (void)handleLongPress:(UILongPressGestureRecognizer *)sender {
     if (sender.state != UIGestureRecognizerStateBegan) return;
 
-    IGImageView *_imageView = MSHookIvar<IGImageView *>(self, "_imageView");
-    if (!_imageView) return;
-    
-    IGImageSpecifier *imageSpecifier = _imageView.imageSpecifier;
-    if (!imageSpecifier) return;
-
-    NSURL *imageUrl = imageSpecifier.url;
+    NSURL *imageUrl = [SCIUtils getPhotoUrl:[SCIUtils getIvarForObj:self name:"_imageView"]];
     if (!imageUrl) return;
 
     // Download image & preview in quick look

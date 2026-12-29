@@ -1,4 +1,5 @@
 #import "Utils.h"
+#import "Downloader/VideoOptions.h"
 
 @implementation SCIUtils
 
@@ -126,20 +127,18 @@
 }
 
 // Media
-+ (NSURL *)getPhotoUrl:(IGPhoto *)photo {
-    if (!photo) return nil;
++ (NSURL *)getPhotoUrl:(id)photo {
+    id url;
 
     // Get highest quality photo link
-    NSURL *photoUrl = [photo imageURLForWidth:100000.00];
+    if ([photo respondsToSelector:@selector(imageURLForWidth:)]) url = [(IGPhoto *)photo imageURLForWidth:100000.00];
+    // Some places have an image view instead of a photo, use the address it shows
+    else url = SCISafeGet(SCISafeGet(photo, @"imageSpecifier"), @"url");
 
-    return photoUrl;
+    return [url isKindOfClass:[NSURL class]] ? url : nil;
 }
-+ (NSURL *)getPhotoUrlForMedia:(IGMedia *)media {
-    if (!media) return nil;
-
-    IGPhoto *photo = media.photo;
-
-    return [SCIUtils getPhotoUrl:photo];
++ (NSURL *)getPhotoUrlForMedia:(id)media {
+    return [SCIUtils getPhotoUrl:SCISafeGet(media, @"photo")];
 }
 
 // View Controllers
